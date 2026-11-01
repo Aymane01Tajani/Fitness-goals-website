@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Fitness Goals | Salle de Sport Premium</title>
+    <link rel="icon" type="image/jpeg" href="Assets/images/fitness_goals_logo.jpg">
+    <link rel="apple-touch-icon" href="Assets/images/fitness_goals_logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <!-- Preloader : compteur puis ouverture du rideau -->
+    <div class="preloader">
+        <div class="curtain curtain-top"></div>
+        <div class="curtain curtain-bottom"></div>
+        <div class="loader">
+            <span class="loader-text">FITNESS GOALS</span>
+            <div class="loader-bar"></div>
+            <span class="loader-count">0<i>%</i></span>
+        </div>
+    </div>
+
+    <!-- Barre de progression du scroll -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Navigation par points (générée en JS) -->
+    <nav class="section-dots" id="sectionDots" aria-label="Navigation rapide"></nav>
+
+    <!-- Curseur personnalisé -->
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img src="Assets/images/fitness_goals_logo.jpg" alt="Fitness Goals">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Accueil</a></li>
+                <li class="nav-dropdown">
+                    <a href="#salles" class="nav-link">Nos Salles <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="IRON_GYM.HTML"><i class="fas fa-dumbbell"></i> Iron Gym</a></li>
+                        <li><a href="FGP_CHRIFA.HTML"><i class="fas fa-bolt"></i> FG Performance Chrifa</a></li>
+                        <li><a href="FGP_MEJDOUB.HTML"><i class="fas fa-bolt"></i> FG Performance Mejdoub</a></li>
+                    </ul>
+                </li>
+                <li><a href="#activites" class="nav-link">Activités</a></li>
+                <li><a href="#coachs" class="nav-link">Coachs</a></li>
+                <li><a href="#pourquoi" class="nav-link">Pourquoi Nous</a></li>
+                <li><a href="#galerie" class="nav-link">Galerie</a></li>
+                <li><a href="#tarifs" class="nav-link">Tarifs</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <a href="#tarifs" class="nav-cta">
+                <span>Rejoins-nous</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="Assets/videos/fitness_foals_hero.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-gradient"></div>
+            <div class="hero-particles" id="particles"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-bolt"></i>
+                <span>Premium Fitness Experience</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">TRANSFORM</span>
+                <span class="title-line accent">YOUR BODY</span>
+                <span class="title-line">REACH YOUR <span class="glow">GOAL</span></span>
+            </h1>
+            <p class="hero-subtitle">
+                4 salles de sport premium au Maroc • Musculation • Cardio • Kickboxing • Functional Training
+            </p>
+            <div class="hero-cta">
+                <a href="#salles" class="btn btn-primary">
+                    <span>Découvrir nos salles</span>
+                    <i class="fas fa-dumbbell"></i>
+                </a>
+                <a href="#tarifs" class="btn btn-secondary">
+                    <span>Voir les tarifs</span>
+                    <i class="fas fa-tag"></i>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="4">0</span>
+                    <span class="stat-label">Salles</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="1000">0</span>
+                    <span class="stat-label">Membres</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="10">0</span>
+                    <span class="stat-label">Coachs</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="100">0</span>
+                    <span class="stat-label">Machines</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Bandeau défilant -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>MUSCULATION</span><i>◆</i>
+            <span>CARDIO</span><i>◆</i>
+            <span>KICKBOXING</span><i>◆</i>
+            <span>FREE WEIGHTS</span><i>◆</i>
+            <span>FUNCTIONAL</span><i>◆</i>
+            <span>POWERLIFTING</span><i>◆</i>
+            <span>COACHING</span><i>◆</i>
+            <span>HIIT</span><i>◆</i>
+        </div>
+        <div class="marquee-track">
+            <span>MUSCULATION</span><i>◆</i>
+            <span>CARDIO</span><i>◆</i>
+            <span>KICKBOXING</span><i>◆</i>
+            <span>FREE WEIGHTS</span><i>◆</i>
+            <span>FUNCTIONAL</span><i>◆</i>
+            <span>POWERLIFTING</span><i>◆</i>
+            <span>COACHING</span><i>◆</i>
+            <span>HIIT</span><i>◆</i>
+        </div>
+    </div>
+
+    <!-- Nos Salles Section -->
+    <section id="salles" class="salles">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nos Établissements</span>
+                <h2 class="section-title">NOS <span class="accent">SALLES</span></h2>
+                <p class="section-subtitle">4 espaces uniques pour atteindre vos objectifs</p>
+            </div>
+            <div class="salles-grid">
+                <!-- Fitness Goals -->
+                <div class="salle-card" data-brand="fitness-goals">
+                    <div class="salle-image">
+                        <img src="Assets/images/fitness_goals_logo.jpg" alt="Fitness Goals">
+                        <div class="salle-overlay"></div>
+                    </div>
+                    <div class="salle-content">
+                        <div class="salle-badge">Marque Principale</div>
+                        <h3 class="salle-name">Fitness Goals</h3>
+                        <p class="salle-type">Salle de Sport Premium</p>
+                        <ul class="salle-features">
+                            <li><i class="fas fa-dumbbell"></i> Musculation</li>
+                            <li><i class="fas fa-heartbeat"></i> Cardio</li>
+                            <li><i class="fas fa-running"></i> Entraînement fonctionnel</li>
+                            <li><i class="fas fa-hand-rock"></i> Kickboxing</li>
+                        </ul>
+                        <a href="#galerie" class="salle-cta">
+                            <span>Découvrir</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="salle-glow cyan"></div>
+                </div>
+                <!-- Iron Gym -->
+                <div class="salle-card" data-brand="iron-gym">
+                    <div class="salle-image">
+                        <img src="Assets/images/iron_gym_logo.jpg" alt="Iron Gym">
+                        <div class="salle-overlay"></div>
+                    </div>
+                    <div class="salle-content">
+                        <div class="salle-badge steel">Hardcore</div>
+                        <h3 class="salle-name">Iron Gym</h3>
+                        <p class="salle-type">Musculation Pure</p>
+                        <ul class="salle-features">
+                            <li><i class="fas fa-dumbbell"></i> Musculation Intense</li>
+                            <li><i class="fas fa-weight-hanging"></i> Heavy Lifting</li>
+                            <li><i class="fas fa-fist-raised"></i> Powerlifting</li>
+                            <li><i class="fas fa-medal"></i> Old School</li>
+                        </ul>
+                        <a href="IRON_GYM.HTML" class="salle-cta steel">
+                            <span>Visiter</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="salle-glow steel"></div>
+                </div>
+
+                <!-- Fitness Goals Performance 1 -->
+                <div class="salle-card" data-brand="performance">
+                    <div class="salle-image">
+                        <img src="Assets/images/fitness_goals_performance_logo.jpg" alt="Fitness Goals Performance">
+                        <div class="salle-overlay"></div>
+                    </div>
+                    <div class="salle-content">
+                        <div class="salle-badge green">Performance</div>
+                        <h3 class="salle-name">Fitness Goals Performance (Chrifa)</h3>
+                        <p class="salle-type">Centre Athlétique</p>
+                        <ul class="salle-features">
+                            <li><i class="fas fa-dumbbell"></i> Musculation</li>
+                            <li><i class="fas fa-weight-hanging"></i> Free Weights</li>
+                            <li><i class="fas fa-heartbeat"></i> Cardio Machines</li>
+                            <li><i class="fas fa-fire-alt"></i> Haute Intensité</li>
+                        </ul>
+                        <a href="FGP_CHRIFA.HTML" class="salle-cta green">
+                            <span>Visiter</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="salle-glow green"></div>
+                </div>
+
+                <!-- Fitness Goals Performance 2 -->
+                <div class="salle-card" data-brand="performance">
+                    <div class="salle-image">
+                        <img src="Assets/images/fitness_goals_performance_logo.jpg" alt="Fitness Goals Performance">
+                        <div class="salle-overlay"></div>
+                    </div>
+                    <div class="salle-content">
+                        <div class="salle-badge green">Performance</div>
+                        <h3 class="salle-name">Fitness Goals Performance (Mejdoub)</h3>
+                        <p class="salle-type">Centre Athlétique</p>
+                        <ul class="salle-features">
+                            <li><i class="fas fa-dumbbell"></i> Musculation</li>
+                            <li><i class="fas fa-weight-hanging"></i> Free Weights</li>
+                            <li><i class="fas fa-heartbeat"></i> Cardio Machines</li>
+                            <li><i class="fas fa-fire-alt"></i> Haute Intensité</li>
+                        </ul>
+                        <a href="FGP_MEJDOUB.HTML" class="salle-cta green">
+                            <span>Visiter</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="salle-glow green"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activités Section -->
+    <section id="activites" class="activites">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Ce qu'on propose</span>
+                <h2 class="section-title">NOS <span class="accent">ACTIVITÉS</span></h2>
+                <p class="section-subtitle">Des programmes adaptés à tous les niveaux</p>
+            </div>
+            <div class="activites-grid">
+                <div class="activite-card">
+                    <div class="activite-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Musculation</h3>
+                    <p>Équipements haut de gamme, machines guidées et poids libres pour sculpter votre corps.</p>
+                    <div class="activite-hover"></div>
+                </div>
+                <div class="activite-card">
+                    <div class="activite-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Cardio</h3>
+                    <p>Tapis de course, vélos, rameurs et elliptiques dernière génération.</p>
+                    <div class="activite-hover"></div>
+                </div>
+                <div class="activite-card">
+                    <div class="activite-icon">
+                        <i class="fas fa-hand-rock"></i>
+                    </div>
+                    <h3>Kickboxing</h3>
+                    <p>Cours collectifs et individuels pour apprendre les techniques de combat.</p>
+                    <div class="activite-hover"></div>
+                </div>
+                <div class="activite-card">
+                    <div class="activite-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Functional Training</h3>
+                    <p>Entraînements fonctionnels pour améliorer force, endurance et mobilité.</p>
+                    <div class="activite-hover"></div>
+                </div>
+                <div class="activite-card">
+                    <div class="activite-icon">
+                        <i class="fas fa-weight-hanging"></i>
+                    </div>
+                    <h3>Free Weights</h3>
+                    <p>Zone dédiée aux poids libres : haltères, barres olympiques, kettlebells.</p>
+                    <div class="activite-hover"></div>
+                </div>
+                <div class="activite-card">
+                    <div class="activite-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>Coaching Personnel</h3>
+                    <p>Coachs certifiés pour un accompagnement personnalisé vers vos objectifs.</p>
+                    <div class="activite-hover"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coachs Section -->
+    <section id="coachs" class="coachs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Notre Équipe</span>
+                <h2 class="section-title">NOS <span class="accent">COACHS</span></h2>
+                <p class="section-subtitle">Des professionnels passionnés pour vous accompagner</p>
+            </div>
+            <div class="coachs-grid">
+                <div class="coach-card">
+                    <div class="coach-image">
+                        <img src="Assets/images/fitness_goals/coach/Othmane Benchikh.jpeg" alt="Coach">
+                        <div class="coach-overlay">
+                        </div>
+                    </div>
+                    <div class="coach-info">
+                        <h3 class="coach-name">Othmane Benchikh</h3>
+                        <span class="coach-role">Coach</span>
+                    </div>
+                    <div class="coach-glow"></div>
+                </div>
+
+                <div class="coach-card">
+                    <div class="coach-image">
+                        <img src="Assets/images/fitness_goals/coach/Mohammed Nassib.jpeg" alt="Coach">
+                    </div>
+                    <div class="coach-info">
+                        <h3 class="coach-name">Mohammed Nassib</h3>
+                        <span class="coach-role">Coach</span>
+                    </div>
+                    <div class="coach-glow green"></div>
+                </div>
+
+                <div class="coach-card">
+                    <div class="coach-image">
+                        <img src="Assets/images/fitness_goals/coach/Nouredine Boukhriss.jpeg" alt="Coach">
+                        <div class="coach-overlay">
+                        </div>
+                    </div>
+                    <div class="coach-info">
+                        <h3 class="coach-name">Nouredine Boukhriss</h3>
+                        <span class="coach-role">Coach</span>
+                    </div>
+                    <div class="coach-glow"></div>
+                </div>
+                
+                <div class="coach-card">
+                    <div class="coach-image">
+                        <img src="Assets/images/fitness_goals/coach/SOUFIANE BOUKRA.jpeg" alt="Coach">
+                        <div class="coach-overlay">
+                        </div>
+                    </div>
+                    <div class="coach-info">
+                        <h3 class="coach-name">SOUFIANE BOUKRA  </h3>
+                        <span class="coach-role">Coach</span>
+                    </div>
+                    <div class="coach-glow green"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pourquoi Nous Section -->
+    <section id="pourquoi" class="pourquoi">
+        <div class="container">
+            <div class="pourquoi-content">
+                <div class="pourquoi-text">
+                    <span class="section-tag">Notre Différence</span>
+                    <h2 class="section-title">POURQUOI <span class="accent">NOUS CHOISIR</span></h2>
+                    <p class="pourquoi-intro">Chez Fitness Goals, on ne vient pas seulement s'entraîner : on retrouve une équipe. Coachs et adhérents avancent ensemble, dans une ambiance familiale où chacun compte.</p>
+                    <div class="pourquoi-features">
+                        <div class="pourquoi-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-people-group"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Une Vraie Famille</h4>
+                                <p>Ici, tout le monde se connaît par son prénom. On s'encourage, on s'entraide et on célèbre chaque progrès ensemble.</p>
+                            </div>
+                        </div>
+                        <div class="pourquoi-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Compétitions &amp; Challenges</h4>
+                                <p>Tout au long de l'année, des compétitions et des défis entre membres, avec des cadeaux et des prix attractifs à gagner.</p>
+                            </div>
+                        </div>
+                        <div class="pourquoi-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Des Coachs Proches de Vous</h4>
+                                <p>Certifiés et passionnés, nos coachs sont sur le plateau pour vous suivre, vous corriger et vous pousser plus loin.</p>
+                            </div>
+                        </div>
+                        <div class="pourquoi-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Équipements Premium</h4>
+                                <p>Machines dernière génération des meilleures marques mondiales.</p>
+                            </div>
+                        </div>
+                        <div class="pourquoi-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Horaires Flexibles</h4>
+                                <p>De 7h à 22h en semaine, jusqu'à 20h le samedi, et le dimanche matin à Chrifa et Mejdoub.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pourquoi-visual">
+                    <div class="visual-card">
+                        <div class="visual-glow"></div>
+                        <div class="visual-content">
+                            <span class="visual-number">9+</span>
+                            <span class="visual-label">Années d'expérience</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Moments en images : famille & challenges
+                 Ajouter une photo :
+                   <figure class="moment-item">
+                       <img src="Assets/images/..." alt="Description" loading="lazy">
+                       <figcaption>Légende</figcaption>
+                   </figure>
+                 Ajouter une vidéo (le « #t=0.5 » affiche une image d'aperçu) :
+                   <figure class="moment-item">
+                       <video src="Assets/videos/...mp4#t=0.5" muted playsinline preload="metadata"></video>
+                       <figcaption>Légende</figcaption>
+                   </figure>
+                 Le premier élément de chaque bloc s'affiche en grand.
+                 Pour des vidéos verticales (format story/reel), ajouter la classe
+                 « portrait » à la grille : <div class="moment-grid portrait"> -->
+            <div class="moments">
+                <div class="moment-bloc" data-accent="cyan">
+                    <div class="moment-head">
+                        <div class="moment-icon"><i class="fas fa-heart"></i></div>
+                        <div>
+                            <h3>La Famille Fitness Goals</h3>
+                            <p>Plus qu'une salle : une équipe soudée, coachs et adhérents réunis.</p>
+                        </div>
+                    </div>
+                    <ul class="moment-tags">
+                        <li><i class="fas fa-handshake"></i>Entraide au quotidien</li>
+                        <li><i class="fas fa-comments"></i>Coachs à l'écoute</li>
+                        <li><i class="fas fa-people-group"></i>Esprit d'équipe</li>
+                    </ul>
+                    <div class="moment-grid">
+                        <figure class="moment-item">
+                            <img src="Assets/images/fitness_goals/famille/fam_1.jpeg" alt="Photo de groupe des coachs et adhérents Fitness Goals" loading="lazy">
+                            <figcaption>La grande famille Fitness Goals</figcaption>
+                        </figure>
+                        <figure class="moment-item">
+                            <img src="Assets/images/fitness_goals/famille/fam_2.jpeg" alt="Rencontre entre coachs et adhérents dans la salle" loading="lazy">
+                            <figcaption>Rencontre entre membres</figcaption>
+                        </figure>
+                        <figure class="moment-item">
+                            <img src="Assets/images/fitness_goals/famille/fam_3.jpeg" alt="Adhérents réunis pour un moment d'échange" loading="lazy">
+                            <figcaption>Moment d'échange</figcaption>
+                        </figure>
+                        <figure class="moment-item">
+                            <img src="Assets/images/fitness_goals/famille/fam_4.jpeg" alt="Coachs et adhérents autour d'un buffet" loading="lazy">
+                            <figcaption>Moment de partage</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="moment-bloc" data-accent="green">
+                    <div class="moment-head">
+                        <div class="moment-icon"><i class="fas fa-trophy"></i></div>
+                        <div>
+                            <h3>Compétitions &amp; Challenges</h3>
+                            <p>Des défis toute l'année pour se dépasser, avec des cadeaux et des prix à la clé.</p>
+                        </div>
+                    </div>
+                    <ul class="moment-tags">
+                        <li><i class="fas fa-medal"></i>Compétitions internes</li>
+                        <li><i class="fas fa-fire"></i>Challenges entre membres</li>
+                        <li><i class="fas fa-gift"></i>Cadeaux &amp; prix attractifs</li>
+                    </ul>
+                    <div class="moment-grid portrait">
+                        <figure class="moment-item">
+                            <video src="Assets/images/fitness_goals/challenge/weight_loss.mp4#t=2" muted playsinline preload="metadata"></video>
+                            <figcaption>Challenge Weight Loss</figcaption>
+                        </figure>
+                        <figure class="moment-item">
+                            <video src="Assets/images/fitness_goals/challenge/xtreme%204.mp4#t=2" muted playsinline preload="metadata"></video>
+                            <figcaption>Xtreme 4</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerie Section -->
+    <section id="galerie" class="galerie">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Notre Univers</span>
+                <h2 class="section-title">NOTRE <span class="accent">GALERIE</span></h2>
+                <p class="section-subtitle">Découvrez nos installations en images</p>
+            </div>
+            <div class="galerie-grid">
+                <div class="galerie-item large">
+                    <img src="Assets/images/fitness_goals/gallerie/fitness_goals_gallery.jpeg" alt="Salle Fitness Goals" loading="lazy">
+                    <div class="galerie-overlay">
+                        <span>Fitness Goals</span>
+                    </div>
+                </div>
+                <div class="galerie-item">
+                    <img src="Assets/images/fitness_goals/gallerie/cardio.jpeg" alt="Espace cardio" loading="lazy">
+                    <div class="galerie-overlay">
+                        <span>Espace Cardio</span>
+                    </div>
+                </div>
+                <div class="galerie-item">
+                    <img src="Assets/images/fitness_goals/gallerie/free_weights.jpeg" alt="Zone free weights" loading="lazy">
+                    <div class="galerie-overlay">
+                        <span>Free Weights</span>
+                    </div>
+                </div>
+                <div class="galerie-item">
+                    <img src="Assets/images/fitness_goals/gallerie/combat.jpeg" alt="Zone combat" loading="lazy">
+                    <div class="galerie-overlay">
+                        <span>Zone Combat</span>
+                    </div>
+                </div>
+                <div class="galerie-item tall">
+                    <img src="Assets/images/fitness_goals/gallerie/functional.jpeg" alt="Entraînement fonctionnel" loading="lazy">
+                    <div class="galerie-overlay">
+                        <span>Functional</span>
+                    </div>
+                </div>
+                <div class="galerie-item">
+                    <img src="Assets/images/fitness_goals/gallerie/vestiaire.jpeg" alt="Vestiaires" loading="lazy">
+                    <div class="galerie-overlay">
+                        <span>Vestiaires</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarifs Section -->
+    <section id="tarifs" class="tarifs" data-accent="cyan">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nos Offres</span>
+                <h2 class="section-title">NOS <span class="accent">TARIFS</span></h2>
+                <p class="section-subtitle">Chaque salle a sa propre grille. Choisissez votre établissement.</p>
+            </div>
+
+            <!-- Sélecteur de salle -->
+            <div class="tarif-tabs" id="tarifTabs" role="tablist" aria-label="Choisir un établissement">
+                <span class="tarif-tabs-pill" aria-hidden="true"></span>
+            </div>
+
+            <p class="tarif-note" id="tarifNote"></p>
+
+            <div class="tarifs-grid" id="tarifsGrid"></div>
+
+            <a href="#contact" class="tarif-link" id="tarifPageLink">
+                <span>Voir la page complète de la salle</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Localisations Section -->
+    <section id="localisation" class="localisation" data-accent="cyan">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nous trouver</span>
+                <h2 class="section-title">NOS <span class="accent">LOCALISATIONS</span></h2>
+                <p class="section-subtitle">Choisissez un établissement pour afficher son emplacement</p>
+            </div>
+
+            <!-- Sélecteur de salle -->
+            <div class="loc-tabs" id="locTabs" role="tablist" aria-label="Choisir un établissement">
+                <span class="loc-tabs-pill" aria-hidden="true"></span>
+            </div>
+
+            <div class="loc-wrapper">
+                <div class="loc-map" id="locMap"></div>
+                <aside class="loc-panel" id="locPanel"></aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <span class="section-tag">Contactez-nous</span>
+                    <h2 class="section-title">PRÊT À <span class="accent">COMMENCER</span> ?</h2>
+                    <p>Rejoignez la famille Fitness Goals et transformez votre vie dès aujourd'hui.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Adresse</h4>
+                                <p><a href="#localisation">4 salles à Casablanca</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Téléphone</h4>
+                                <p>06 79 24 22 30</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>fitnessgoals.club23@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Horaires</h4>
+                                <p>Lun - Ven : 7h - 22h (ven. fermé 12h - 14h)<br>Sam : 7h - 20h<br>Dim : 8h - 14h (Chrifa &amp; Mejdoub)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/fitness_goals_club23/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1K8dDZdYrU/" class="social-link" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.tiktok.com/@fitness.goals.clu" class="social-link" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/212679242230?text=Bonjour%20Fitness%20Goals%2C%20je%20souhaite%20des%20informations%20sur%20vos%20abonnements." class="social-link" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" required>
+                            <label for="name">Nom complet</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" required>
+                            <label for="email">Email</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" required>
+                            <label for="phone">Téléphone</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <div class="form-group">
+                            <select id="salle" required>
+                                <option value="" disabled selected></option>
+                                <option value="fitness-goals">Fitness Goals</option>
+                                <option value="performance-1">Fitness Goals Performance 1</option>
+                                <option value="performance-2">Fitness Goals Performance 2</option>
+                                <option value="iron-gym">Iron Gym</option>
+                            </select>
+                            <label for="salle">Salle intéressée</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="4" required></textarea>
+                            <label for="message">Message</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <button type="submit" class="form-submit">
+                            <span>Envoyer</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="Assets/images/fitness_goals_logo.jpg" alt="Fitness Goals" class="footer-logo">
+                    <p>Transform Your Body. Reach Your Goal.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#salles">Nos Salles</a></li>
+                        <li><a href="#activites">Activités</a></li>
+                        <li><a href="#tarifs">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Nos Salles</h4>
+                    <ul>
+                        <li><a href="#">Fitness Goals</a></li>
+                        <li><a href="#">Fitness Goals Performance</a></li>
+                        <li><a href="#">Iron Gym</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+212679242230">06 79 24 22 30</a></li>
+                        <li><a href="mailto:fitnessgoals.club23@gmail.com">fitnessgoals.club23@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Fitness Goals. Tous droits réservés.</p>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/fitness_goals_club23/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/share/1K8dDZdYrU/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@fitness.goals.clu" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/212679242230?text=Bonjour%20Fitness%20Goals%2C%20je%20souhaite%20des%20informations%20sur%20vos%20abonnements." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton WhatsApp flottant
+         Numéro 06 79 24 22 30, au format international sans + ni espaces : 212679242230 -->
+    <a href="https://wa.me/212679242230?text=Bonjour%20Fitness%20Goals%2C%20je%20souhaite%20des%20informations%20sur%20vos%20abonnements."
+       class="whatsapp-float" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span>Écrire sur WhatsApp</span>
+    </a>
+
+    <script src="tarifs.js"></script>
+    <script src="localisations.js"></script>
+    <script src="animations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

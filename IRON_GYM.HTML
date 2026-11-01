@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Gym | Musculation Hardcore</title>
+    <link rel="icon" type="image/jpeg" href="Assets/images/iron_gym_logo.jpg">
+    <link rel="apple-touch-icon" href="Assets/images/iron_gym_logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Transition fluide depuis/vers les autres pages du site */
+        @view-transition { navigation: auto; }
+
+        :root {
+            --steel-primary: #4A90B8;
+            --steel-light: #7CC4EA;
+            --steel-dark: #1E3D57;
+            --chrome: #8A9BAE;
+            --chrome-light: #D6E2EC;
+            --metal-gray: #5C6B7A;
+            --black-deep: #050607;
+            --black-soft: #0A0C0E;
+            --black-card: #101317;
+            --gray-dark: #1E242B;
+            --white: #FFFFFF;
+            --white-soft: #DCE3EA;
+            --white-muted: #8794A1;
+            --gradient-steel: linear-gradient(135deg, var(--steel-light), var(--steel-primary) 45%, var(--steel-dark));
+            --gradient-plate: linear-gradient(160deg, #171B20 0%, #0C0E11 55%, #090B0D 100%);
+            --gradient-chrome: linear-gradient(180deg, #FFFFFF 0%, #B8C5D0 45%, #6B7683 55%, #DFE9F1 100%);
+            --shadow-steel: 0 0 40px rgba(74, 144, 184, 0.35);
+            --shadow-plate: 0 24px 50px rgba(0, 0, 0, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.07);
+            --hazard: repeating-linear-gradient(45deg, var(--steel-primary) 0 10px, transparent 10px 20px);
+            --cut: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--black-deep);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* Grain métallique sur toute la page */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 900;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+
+        /* Barre de progression de lecture */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 100%;
+            transform-origin: 0 50%;
+            background: var(--gradient-steel);
+            box-shadow: 0 0 15px rgba(74, 144, 184, 0.8);
+            z-index: 1200;
+            scale: 0 1;
+            animation: progress linear both;
+            animation-timeline: scroll(root);
+        }
+        @keyframes progress { to { scale: 1 1; } }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0.9rem 0;
+            background: rgba(5, 6, 7, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .navbar::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -3px;
+            height: 3px;
+            background: var(--hazard);
+            opacity: 0.35;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo { display: flex; align-items: center; gap: 0.9rem; }
+        .nav-logo img {
+            width: 52px;
+            height: 52px;
+            padding: 5px;
+            border-radius: 50%;
+            object-fit: contain;
+            background: radial-gradient(circle at 30% 25%, #1B2026, #0A0C0E 70%);
+            border: 1px solid rgba(74, 144, 184, 0.35);
+            filter: contrast(1.05);
+            transition: all 0.3s ease;
+        }
+        .nav-logo:hover img { border-color: var(--steel-primary); box-shadow: 0 0 18px rgba(74, 144, 184, 0.5); }
+        .nav-logo span {
+            font-family: var(--font-display);
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            font-size: 0.85rem;
+            color: var(--chrome);
+        }
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 1.5rem;
+            background: var(--gradient-steel);
+            border-radius: 3px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--white);
+            transition: all 0.3s ease;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+        .nav-back:hover { transform: translateY(-2px); box-shadow: var(--shadow-steel); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 25% 15%, rgba(74, 144, 184, 0.22) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 85%, rgba(138, 155, 174, 0.12) 0%, transparent 55%);
+        }
+        /* Grille technique */
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 70px 70px;
+            -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 72%);
+            mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 72%);
+        }
+        /* Vidéo de fond plein écran */
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+        .hero-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.06) saturate(1.05);
+        }
+        /* Assombrit le côté du texte, laisse la vidéo visible à droite */
+        .hero-video::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(5, 6, 7, 0.92) 0%, rgba(5, 6, 7, 0.72) 38%, rgba(5, 6, 7, 0.2) 75%, rgba(5, 6, 7, 0.1) 100%),
+                linear-gradient(180deg, rgba(5, 6, 7, 0.55) 0%, transparent 22%, transparent 75%, var(--black-deep) 100%);
+            pointer-events: none;
+        }
+        .hero .sound-toggle {
+            left: 2rem;
+            right: auto;
+            bottom: 2rem;
+        }
+        .sound-toggle[hidden] { display: none; }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 8rem 0 6rem;
+        }
+        .hero-text { max-width: 640px; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(74, 144, 184, 0.12);
+            border: 1px solid rgba(74, 144, 184, 0.45);
+            border-radius: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--steel-light);
+            margin-bottom: 1.75rem;
+        }
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 6.5vw, 5.5rem);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: 0.02em;
+            margin-bottom: 1.5rem;
+        }
+        .hero-title .chrome {
+            display: block;
+            background: linear-gradient(100deg, #55606C 0%, #FFFFFF 18%, #B8C5D0 32%, #6B7683 48%, #FFFFFF 64%, #8A9BAE 80%, #55606C 100%);
+            background-size: 250% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            filter: drop-shadow(0 0 35px rgba(74, 144, 184, 0.45));
+            animation: sheen 7s linear infinite;
+        }
+        @keyframes sheen { to { background-position: -250% 0; } }
+        .hero-rule {
+            width: 120px;
+            height: 4px;
+            background: var(--hazard);
+            margin-bottom: 1.5rem;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--white-muted);
+            margin-bottom: 2.25rem;
+            max-width: 500px;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.05rem 2.25rem;
+            border-radius: 3px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            overflow: hidden;
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+        }
+        /* Reflet qui balaye le bouton au survol */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transition: left 0.6s ease;
+        }
+        .btn:hover::after { left: 130%; }
+        .btn-primary {
+            background: var(--gradient-steel);
+            color: var(--white);
+            box-shadow: var(--shadow-steel);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 55px rgba(74, 144, 184, 0.6); }
+        .btn-secondary {
+            background: transparent;
+            color: var(--white-soft);
+            box-shadow: inset 0 0 0 2px var(--metal-gray);
+        }
+        .btn-secondary:hover { box-shadow: inset 0 0 0 2px var(--steel-primary); color: var(--steel-light); transform: translateY(-3px); }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-image-wrapper {
+            position: relative;
+            width: 380px;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Disque acier qui accueille le logo */
+        .hero-plate {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.09), transparent 55%),
+                conic-gradient(from 210deg, #14181D, #1E252C, #0C0E11, #1A2027, #0B0D10, #14181D);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow:
+                inset 0 0 60px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                0 25px 60px rgba(0, 0, 0, 0.6),
+                var(--shadow-steel);
+        }
+        /* Liseré intérieur du disque */
+        .hero-plate::after {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border-radius: 50%;
+            border: 1px solid rgba(74, 144, 184, 0.3);
+        }
+        .hero-image-wrapper img {
+            position: relative;
+            width: 66%;
+            height: 66%;
+            object-fit: contain;
+            border-radius: 50%;
+            filter: drop-shadow(0 0 40px rgba(74, 144, 184, 0.5)) contrast(1.05);
+        }
+        .hero-ring {
+            position: absolute;
+            inset: -35px;
+            border: 1px solid rgba(74, 144, 184, 0.35);
+            border-radius: 50%;
+            animation: spin 26s linear infinite;
+        }
+        .hero-ring::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -5px;
+            width: 10px;
+            height: 10px;
+            background: var(--steel-light);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--steel-light);
+        }
+        .hero-ring:nth-child(2) { inset: -70px; border-style: dashed; animation-duration: 40s; animation-direction: reverse; }
+        .hero-ring:nth-child(3) { inset: -105px; border-color: rgba(255, 255, 255, 0.06); animation-duration: 60s; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Bandeau défilant */
+        .marquee-section {
+            padding: 1.1rem 0;
+            background: var(--gradient-steel);
+            overflow: hidden;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+        }
+        .marquee-content {
+            display: flex;
+            width: max-content;
+            animation: marquee 24s linear infinite;
+        }
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 0 2.5rem;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: var(--white);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .marquee-item i { font-size: 0.8rem; opacity: 0.7; }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
+        /* Stats */
+        .stats {
+            padding: 5rem 0;
+            background: var(--black-soft);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        .stat-item {
+            position: relative;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: var(--gradient-plate);
+            border: 1px solid var(--glass-border);
+            clip-path: var(--cut);
+            transition: all 0.3s ease;
+        }
+        /* Rivets d'angle */
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            background-image:
+                radial-gradient(circle, rgba(255, 255, 255, 0.22) 1.5px, transparent 2px),
+                radial-gradient(circle, rgba(255, 255, 255, 0.22) 1.5px, transparent 2px);
+            background-position: 0 0, 100% 100%;
+            background-size: 6px 6px;
+            background-repeat: no-repeat;
+            pointer-events: none;
+        }
+        .stat-item:hover {
+            border-color: var(--steel-primary);
+            box-shadow: var(--shadow-steel);
+            transform: translateY(-6px);
+        }
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.9rem;
+            font-weight: 900;
+            background: var(--gradient-chrome);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            filter: drop-shadow(0 0 18px rgba(74, 144, 184, 0.45));
+        }
+        .stat-label {
+            color: var(--white-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            margin-top: 0.75rem;
+        }
+
+        /* Sections */
+        .features { padding: 7rem 0; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-tag {
+            display: inline-block;
+            padding: 0.45rem 1.25rem;
+            background: rgba(74, 144, 184, 0.1);
+            border: 1px solid rgba(74, 144, 184, 0.35);
+            border-radius: 2px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--steel-light);
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            letter-spacing: 0.02em;
+        }
+        .section-title span {
+            background: var(--gradient-chrome);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            filter: drop-shadow(0 0 25px rgba(74, 144, 184, 0.45));
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .feature-card {
+            padding: 2.5rem 2rem;
+            background: var(--gradient-plate);
+            border: 1px solid var(--glass-border);
+            clip-path: var(--cut);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-steel);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-card:hover {
+            border-color: rgba(74, 144, 184, 0.6);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-plate), var(--shadow-steel);
+        }
+        .feature-number {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.5rem;
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.04);
+        }
+        .feature-icon {
+            width: 66px;
+            height: 66px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-steel);
+            border-radius: 3px;
+            font-size: 1.6rem;
+            color: var(--white);
+            box-shadow: var(--shadow-steel);
+            transition: transform 0.35s ease;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+        .feature-card:hover .feature-icon { transform: scale(1.08) rotate(-4deg); }
+        .feature-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.85rem;
+        }
+        .feature-card p { color: var(--white-muted); font-size: 0.98rem; line-height: 1.7; }
+
+        /* Equipment */
+        .equipment {
+            padding: 7rem 0;
+            background: linear-gradient(180deg, var(--black-deep) 0%, var(--black-soft) 100%);
+            border-top: 1px solid var(--glass-border);
+        }
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+        .equipment-item {
+            position: relative;
+            height: 210px;
+            overflow: hidden;
+            background: var(--gradient-plate);
+            border: 1px solid var(--glass-border);
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+        .equipment-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(74, 144, 184, 0.16), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .equipment-item:hover {
+            border-color: var(--steel-primary);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-steel);
+        }
+        .equipment-item:hover::after { opacity: 1; }
+        .equipment-item i {
+            font-size: 2.6rem;
+            color: var(--steel-primary);
+            transition: all 0.3s ease;
+        }
+        .equipment-item:hover i { transform: scale(1.15); color: var(--steel-light); text-shadow: 0 0 22px var(--steel-primary); }
+        .equipment-item span {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--white-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        /* ===== Vidéo de la salle ===== */
+        .showcase {
+            padding: 7rem 0;
+            background: var(--black-soft);
+            border-top: 1px solid var(--glass-border);
+        }
+        .showcase-content {
+            display: grid;
+            grid-template-columns: minmax(0, 0.8fr) 1fr;
+            gap: 4.5rem;
+            align-items: center;
+        }
+        .showcase-visual { position: relative; }
+        .sound-toggle {
+            position: absolute;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 2;
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(74, 144, 184, 0.5);
+            border-radius: 50%;
+            background: rgba(5, 6, 7, 0.75);
+            backdrop-filter: blur(10px);
+            color: var(--steel-light);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .sound-toggle:hover {
+            background: var(--gradient-steel);
+            color: var(--white);
+            border-color: transparent;
+            box-shadow: var(--shadow-steel);
+        }
+        .showcase-text h3 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 1rem 0 1.25rem;
+        }
+        .showcase-text h3 span {
+            background: var(--gradient-chrome);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+        .showcase-text > p {
+            color: var(--white-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 480px;
+        }
+        .showcase-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+        .showcase-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--gradient-plate);
+            border: 1px solid var(--glass-border);
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+            font-size: 1rem;
+            color: var(--white-soft);
+            transition: all 0.3s ease;
+        }
+        .showcase-list li:hover { border-color: var(--steel-primary); transform: translateX(6px); }
+        .showcase-list i {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(74, 144, 184, 0.12);
+            border: 1px solid rgba(74, 144, 184, 0.3);
+            border-radius: 2px;
+            color: var(--steel-light);
+        }
+
+        /* Schedule */
+        .schedule { padding: 7rem 0; }
+        .schedule-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .schedule-card {
+            background: var(--gradient-plate);
+            border: 1px solid var(--glass-border);
+            clip-path: var(--cut);
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow-plate);
+        }
+        .schedule-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 2rem;
+            color: var(--steel-light);
+        }
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 0;
+            border-bottom: 1px solid var(--gray-dark);
+        }
+        .schedule-item:last-child { border-bottom: none; }
+        .schedule-day { font-weight: 600; color: var(--white); letter-spacing: 0.04em; }
+        .schedule-time {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            color: var(--steel-light);
+            padding: 0.35rem 0.85rem;
+            background: rgba(74, 144, 184, 0.1);
+            border: 1px solid rgba(74, 144, 184, 0.25);
+            border-radius: 2px;
+        }
+        .schedule-text h4 {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            line-height: 1.15;
+            margin: 1rem 0;
+        }
+        .schedule-text p {
+            color: var(--white-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* ===== Localisation ===== */
+        .location {
+            padding: 7rem 0;
+            background: linear-gradient(180deg, var(--black-deep) 0%, var(--black-soft) 100%);
+            border-top: 1px solid var(--glass-border);
+        }
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1.45fr;
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+        .location-panel {
+            padding: 2.75rem 2.25rem;
+            background: var(--gradient-plate);
+            border: 1px solid var(--glass-border);
+            clip-path: var(--cut);
+            display: flex;
+            flex-direction: column;
+        }
+        .location-panel h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            line-height: 1.2;
+            margin: 1rem 0 1.75rem;
+        }
+        .location-panel h3 span {
+            background: var(--gradient-chrome);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+        .location-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: auto;
+            padding-bottom: 2rem;
+        }
+        .location-details li {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        .location-details i {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(74, 144, 184, 0.12);
+            border: 1px solid rgba(74, 144, 184, 0.3);
+            border-radius: 2px;
+            color: var(--steel-light);
+            font-size: 1.05rem;
+        }
+        .location-details h4 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--white-muted);
+            margin-bottom: 0.25rem;
+        }
+        .location-details p { color: var(--white-soft); font-size: 1rem; line-height: 1.5; }
+        .location-map {
+            position: relative;
+            min-height: 460px;
+            overflow: hidden;
+            background: var(--black-card);
+            border: 1px solid var(--glass-border);
+            clip-path: var(--cut);
+            transition: border-color 0.35s ease;
+        }
+        .location-map:hover { border-color: rgba(74, 144, 184, 0.5); }
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            position: absolute;
+            inset: 0;
+            /* La carte Google est claire : on l'assombrit pour rester dans le thème */
+            filter: invert(0.92) hue-rotate(180deg) saturate(0.7) contrast(0.92);
+            transition: filter 0.5s ease;
+        }
+        .location-map:hover iframe { filter: invert(0.9) hue-rotate(180deg) saturate(0.85) contrast(0.95); }
+        .location-map .map-badge {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1rem;
+            background: rgba(5, 6, 7, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(74, 144, 184, 0.45);
+            border-radius: 2px;
+            font-family: var(--font-display);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--steel-light);
+            pointer-events: none;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 7rem 0;
+            background: var(--black-soft);
+            position: relative;
+            border-top: 1px solid var(--glass-border);
+        }
+        .pricing::before {
+            content: '';
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(74, 144, 184, 0.09) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .pricing-card {
+            background: var(--gradient-plate);
+            border: 1px solid var(--glass-border);
+            clip-path: var(--cut);
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.35s ease;
+            position: relative;
+        }
+        .pricing-card.featured {
+            border-color: var(--steel-primary);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-steel), var(--shadow-plate);
+            background: linear-gradient(180deg, rgba(74, 144, 184, 0.09) 0%, var(--black-card) 60%);
+            padding-top: 4rem;
+        }
+        .pricing-card:hover { transform: translateY(-10px); border-color: var(--chrome); }
+        .pricing-card.featured:hover { transform: scale(1.05) translateY(-10px); }
+        .pricing-badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 0.6rem;
+            background: var(--gradient-steel);
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+        }
+        .pricing-name {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--white-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1.25rem;
+        }
+        .pricing-price {
+            font-family: var(--font-display);
+            font-size: 2.75rem;
+            font-weight: 900;
+            background: var(--gradient-chrome);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin-bottom: 0.35rem;
+        }
+        .pricing-card.featured .pricing-price { filter: drop-shadow(0 0 25px rgba(74, 144, 184, 0.6)); }
+        .pricing-price { white-space: nowrap; }
+        .pricing-currency { font-size: 1.1rem; letter-spacing: 0.05em; }
+        .pricing-period { color: var(--white-muted); margin-bottom: 2rem; font-size: 0.95rem; }
+        .pricing-period strong { color: var(--white-soft); font-weight: 700; }
+        .pricing-features { margin-bottom: 2rem; text-align: left; }
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--gray-dark);
+            font-size: 1rem;
+        }
+        .pricing-features li:last-child { border-bottom: none; }
+        .pricing-features i { color: var(--steel-primary); width: 18px; text-align: center; }
+        .pricing-cta {
+            display: block;
+            width: 100%;
+            padding: 1.1rem;
+            border-radius: 3px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 0 2px var(--metal-gray);
+            background: transparent;
+            color: var(--white-soft);
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+        .pricing-cta:hover { box-shadow: inset 0 0 0 2px var(--steel-primary); color: var(--steel-light); }
+        .pricing-card.featured .pricing-cta {
+            background: var(--gradient-steel);
+            box-shadow: var(--shadow-steel);
+            color: var(--white);
+        }
+        .pricing-card.featured .pricing-cta:hover { box-shadow: 0 0 50px rgba(74, 144, 184, 0.6); color: var(--white); }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 7rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid var(--glass-border);
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(74, 144, 184, 0.18) 0%, transparent 68%);
+        }
+        .cta-content { position: relative; z-index: 1; }
+        .cta-content h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.5vw, 3.25rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+        .cta-content h2 span {
+            background: var(--gradient-chrome);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+        .cta-content p {
+            color: var(--white-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2.25rem;
+        }
+        .cta-section .btn { margin: 0 auto; }
+
+        /* Footer */
+        .footer {
+            padding: 4rem 0 2rem;
+            background: var(--black-deep);
+            border-top: 1px solid var(--glass-border);
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+        .footer-brand { display: flex; align-items: center; gap: 1rem; }
+        .footer-brand img {
+            width: 56px;
+            height: 56px;
+            padding: 6px;
+            border-radius: 50%;
+            object-fit: contain;
+            background: radial-gradient(circle at 30% 25%, #1B2026, #0A0C0E 70%);
+            border: 1px solid rgba(74, 144, 184, 0.35);
+        }
+        .footer-brand span {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            letter-spacing: 0.15em;
+            color: var(--white-soft);
+        }
+        .footer-socials { display: flex; gap: 0.85rem; }
+        .footer-socials a {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--black-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 3px;
+            color: var(--white-soft);
+            font-size: 1.15rem;
+            transition: all 0.3s ease;
+        }
+        .footer-socials a:hover {
+            background: var(--gradient-steel);
+            border-color: var(--steel-primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-dark);
+            color: var(--white-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); max-width: 800px; }
+        }
+        @media (max-width: 1024px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; padding-top: 7rem; }
+            .hero-text { max-width: none; }
+            .hero-video::after { background: linear-gradient(180deg, rgba(5, 6, 7, 0.6) 0%, rgba(5, 6, 7, 0.72) 60%, var(--black-deep) 100%); }
+            .hero-badge, .hero-rule { margin-left: auto; margin-right: auto; }
+            .hero-subtitle { margin-left: auto; margin-right: auto; }
+            .hero-cta { justify-content: center; }
+            .hero-visual { margin-top: 4rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .equipment-grid { grid-template-columns: repeat(2, 1fr); }
+            .showcase-content { grid-template-columns: 1fr; gap: 3rem; }
+            .showcase-text { text-align: center; }
+            .showcase-text > p { margin-left: auto; margin-right: auto; }
+            .showcase-list li { text-align: left; }
+            .schedule-content { grid-template-columns: 1fr; }
+            .location-content { grid-template-columns: 1fr; }
+            .location-map { min-height: 340px; }
+            .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+            .pricing-card.featured { transform: none; }
+            .pricing-card.featured:hover { transform: translateY(-10px); }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 1.25rem; }
+            .nav-logo span { display: none; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .equipment-grid { grid-template-columns: 1fr; }
+            .hero-image-wrapper { width: 260px; height: 260px; }
+            .hero-ring:nth-child(3) { display: none; }
+            .footer-content { justify-content: center; text-align: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto; }
+            .progress-bar { display: none; }
+        }
+
+        /* ===== Bouton WhatsApp flottant ===== */
+        .whatsapp-float {
+            position: fixed;
+            right: 1.75rem;
+            bottom: 1.75rem;
+            z-index: 950;
+            display: flex;
+            align-items: center;
+            height: 60px;
+            width: 60px;
+            padding-left: 18px;
+            border-radius: 50px;
+            /* Vert officiel WhatsApp : la reconnaissance immediate prime sur la charte */
+            background: #25D366;
+            color: #FFFFFF;
+            overflow: hidden;
+            white-space: nowrap;
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
+            animation: wa-pulse 2.8s ease-out infinite;
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+        .whatsapp-float i { font-size: 1.65rem; min-width: 24px; text-align: center; }
+        .whatsapp-float span {
+            margin-left: 0.9rem;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.95rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .whatsapp-float:hover,
+        .whatsapp-float:focus-visible {
+            width: 235px;
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(37, 211, 102, 0.5);
+            animation: none;
+        }
+        .whatsapp-float:hover span,
+        .whatsapp-float:focus-visible span { opacity: 1; }
+        @keyframes wa-pulse {
+            0% { box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35), 0 0 0 18px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        @media (max-width: 768px) {
+            .whatsapp-float { right: 1rem; bottom: 1rem; height: 56px; width: 56px; padding-left: 16px; }
+            /* Sur mobile il n'y a pas de survol : le libelle reste masque */
+            .whatsapp-float:hover { width: 56px; }
+            .whatsapp-float:hover span { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="Assets/images/iron_gym_logo.jpg" alt="Iron Gym">
+                <span>IRON GYM</span>
+            </a>
+            <a href="index.html" class="nav-back">
+                <i class="fas fa-arrow-left"></i>
+                <span>Retour</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-video">
+            <video id="gymVideo" autoplay muted loop playsinline preload="auto">
+                <source src="Assets/videos/iron_gym.mp4" type="video/mp4">
+            </video>
+        </div>
+        <button class="sound-toggle" id="soundToggle" aria-label="Activer le son">
+            <i class="fas fa-volume-xmark"></i>
+        </button>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Hardcore Training</span>
+                    </div>
+                    <h1 class="hero-title">
+                        IRON<br>
+                        <span class="chrome">GYM</span>
+                    </h1>
+                    <div class="hero-rule"></div>
+                    <p class="hero-subtitle">
+                        L'expérience musculation pure et hardcore. Équipements professionnels, ambiance intense, résultats garantis.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#pricing" class="btn btn-primary">
+                            <span>S'inscrire</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#features" class="btn btn-secondary">
+                            <span>Découvrir</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bandeau défilant -->
+    <section class="marquee-section">
+        <div class="marquee-content">
+            <div class="marquee-item">
+                <span>Heavy Lifting</span><i class="fas fa-dumbbell"></i>
+                <span>No Excuses</span><i class="fas fa-dumbbell"></i>
+                <span>Powerlifting</span><i class="fas fa-dumbbell"></i>
+                <span>Free Weights</span><i class="fas fa-dumbbell"></i>
+                <span>Old School</span><i class="fas fa-dumbbell"></i>
+            </div>
+            <div class="marquee-item" aria-hidden="true">
+                <span>Heavy Lifting</span><i class="fas fa-dumbbell"></i>
+                <span>No Excuses</span><i class="fas fa-dumbbell"></i>
+                <span>Powerlifting</span><i class="fas fa-dumbbell"></i>
+                <span>Free Weights</span><i class="fas fa-dumbbell"></i>
+                <span>Old School</span><i class="fas fa-dumbbell"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Membres Actifs</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Équipements</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Coachs Experts</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Accès</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Ce qui nous distingue</span>
+                <h2 class="section-title">POURQUOI <span>IRON GYM</span></h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-number">01</span>
+                    <div class="feature-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Heavy Lifting</h3>
+                    <p>Zone dédiée au powerlifting avec barres olympiques, racks et plateformes professionnelles.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-number">02</span>
+                    <div class="feature-icon">
+                        <i class="fas fa-weight-hanging"></i>
+                    </div>
+                    <h3>Free Weights</h3>
+                    <p>Large sélection d'haltères de 2kg à 60kg et équipements de musculation haut de gamme.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-number">03</span>
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Coaching Expert</h3>
+                    <p>Coachs certifiés spécialisés en musculation et préparation physique avancée.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-number">04</span>
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Ambiance Hardcore</h3>
+                    <p>Une atmosphère motivante qui pousse à se dépasser à chaque séance d'entraînement.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-number">05</span>
+                    <div class="feature-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Old School</h3>
+                    <p>Retour aux fondamentaux de la musculation avec méthodes éprouvées et efficaces.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-number">06</span>
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Flexibilité</h3>
+                    <p>Horaires étendus pour s'adapter à tous les emplois du temps, même les plus chargés.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment -->
+    <section class="equipment">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nos équipements</span>
+                <h2 class="section-title">MACHINES <span>PRO</span></h2>
+            </div>
+            <div class="equipment-grid">
+                <div class="equipment-item">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>Haltères</span>
+                </div>
+                <div class="equipment-item">
+                    <i class="fas fa-th-large"></i>
+                    <span>Power Racks</span>
+                </div>
+                <div class="equipment-item">
+                    <i class="fas fa-weight-hanging"></i>
+                    <span>Barres Olympiques</span>
+                </div>
+                <div class="equipment-item">
+                    <i class="fas fa-adjust"></i>
+                    <span>Disques</span>
+                </div>
+                <div class="equipment-item">
+                    <i class="fas fa-vector-square"></i>
+                    <span>Câbles</span>
+                </div>
+                <div class="equipment-item">
+                    <i class="fas fa-arrows-alt-v"></i>
+                    <span>Smith Machine</span>
+                </div>
+                <div class="equipment-item">
+                    <i class="fas fa-chair"></i>
+                    <span>Bancs</span>
+                </div>
+                <div class="equipment-item">
+                    <i class="fas fa-circle"></i>
+                    <span>Kettlebells</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vidéo de la salle -->
+    <section class="showcase">
+        <div class="container">
+            <div class="showcase-content">
+                <div class="showcase-visual">
+                    <div class="hero-visual">
+                        <div class="hero-image-wrapper">
+                            <div class="hero-ring"></div>
+                            <div class="hero-ring"></div>
+                            <div class="hero-ring"></div>
+                            <div class="hero-plate"></div>
+                            <img src="Assets/images/iron_gym_logo.jpg" alt="Iron Gym Logo">
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-text">
+                    <span class="section-tag">Immersion</span>
+                    <h3>BIENVENUE CHEZ <span>IRON GYM</span></h3>
+                    <p>Fonte, barres olympiques et racks : voilà l'ambiance qui t'attend. Pas de décor, que du vrai matériel et des gens qui bossent.</p>
+                    <ul class="showcase-list">
+                        <li><i class="fas fa-dumbbell"></i> Zone powerlifting complète : racks, plateformes, barres olympiques</li>
+                        <li><i class="fas fa-weight-hanging"></i> Haltères de 2 kg à 60 kg en accès libre</li>
+                        <li><i class="fas fa-clock"></i> Ouvert du lundi au samedi, dès 7h du matin</li>
+                    </ul>
+                    <a href="index.html#contact" class="btn btn-primary">
+                        <span>Venir s'entraîner</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="schedule">
+        <div class="container">
+            <div class="schedule-content">
+                <div class="schedule-card">
+                    <h3><i class="fas fa-clock"></i> Horaires d'ouverture</h3>
+                    <div class="schedule-item">
+                        <span class="schedule-day">Lundi - Jeudi</span>
+                        <span class="schedule-time">7h00 - 22h00</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="schedule-day">Vendredi</span>
+                        <span class="schedule-time">7h00 - 12h00 · 14h00 - 22h00</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="schedule-day">Samedi</span>
+                        <span class="schedule-time">7h00 - 20h00</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="schedule-day">Dimanche</span>
+                        <span class="schedule-time">Fermé</span>
+                    </div>
+                </div>
+                <div class="schedule-text">
+                    <span class="section-tag">Disponibilité</span>
+                    <h4>ENTRAÎNE-TOI QUAND TU VEUX</h4>
+                    <p>Ouvert du lundi au samedi dès 7h, jusqu'à 22h en semaine. Que tu sois du matin ou du soir, Iron Gym est là pour toi.</p>
+                    <a href="index.html#contact" class="btn btn-primary">
+                        <span>Nous contacter</span>
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localisation -->
+    <section id="localisation" class="location">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nous trouver</span>
+                <h2 class="section-title">LA SALLE <span>IRON GYM</span></h2>
+            </div>
+            <div class="location-content">
+                <div class="location-panel">
+                    <span class="section-tag">Coordonnées</span>
+                    <h3>ON T'ATTEND <span>SUR PLACE</span></h3>
+                    <ul class="location-details">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Adresse</h4>
+                                <p>Iron Gym<br>Casablanca, Maroc</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Horaires</h4>
+                                <p>Lun - Ven : 7h - 22h (ven. fermé 12h - 14h)<br>Sam : 7h - 20h<br>Dim : fermé</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Téléphone</h4>
+                                <p>06 79 24 22 30</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=33.5967784,-7.6051111"
+                       class="btn btn-primary" target="_blank" rel="noopener">
+                        <span>Itinéraire</span>
+                        <i class="fas fa-diamond-turn-right"></i>
+                    </a>
+                </div>
+                <div class="location-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13293.314262846638!2d-7.605111110945907!3d33.5967784302388!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7cd0077592343%3A0xc7634a6519a64eb4!2sIron%20gym!5e0!3m2!1sfr!2sma!4v1787675880805!5m2!1sfr!2sma"
+                            title="Carte — Iron Gym" loading="lazy" allowfullscreen
+                            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    <span class="map-badge"><i class="fas fa-location-dot"></i> Iron Gym</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nos formules</span>
+                <h2 class="section-title">TARIFS <span>IRON GYM</span></h2>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="pricing-name">1 Mois</h3>
+                    <div class="pricing-price">250 <span class="pricing-currency">MAD</span></div>
+                    <div class="pricing-period">par mois</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Accès zone musculation</li>
+                        <li><i class="fas fa-check"></i> Free weights</li>
+                        <li><i class="fas fa-check"></i> Vestiaires</li>
+                    </ul>
+                    <a href="index.html#contact" class="pricing-cta">Choisir</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Populaire</div>
+                    <h3 class="pricing-name">3 Mois</h3>
+                    <div class="pricing-price">650 <span class="pricing-currency">MAD</span></div>
+                    <div class="pricing-period">soit <strong>217 MAD</strong> / mois</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Tous les accès</li>
+                        <li><i class="fas fa-check"></i> Programme personnalisé</li>
+                        <li><i class="fas fa-check"></i> Suivi mensuel</li>
+                    </ul>
+                    <a href="index.html#contact" class="pricing-cta">Choisir</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="pricing-name">6 Mois</h3>
+                    <div class="pricing-price">1100 <span class="pricing-currency">MAD</span></div>
+                    <div class="pricing-period">soit <strong>183 MAD</strong> / mois</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Tous les accès</li>
+                        <li><i class="fas fa-check"></i> Programme personnalisé</li>
+                        <li><i class="fas fa-check"></i> Suivi mensuel</li>
+                    </ul>
+                    <a href="index.html#contact" class="pricing-cta">Choisir</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="pricing-name">12 Mois</h3>
+                    <div class="pricing-price">2000 <span class="pricing-currency">MAD</span></div>
+                    <div class="pricing-period">soit <strong>167 MAD</strong> / mois</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Accès illimité</li>
+                        <li><i class="fas fa-check"></i> Coaching inclus</li>
+                        <li><i class="fas fa-check"></i> Invités gratuits</li>
+                    </ul>
+                    <a href="index.html#contact" class="pricing-cta">Choisir</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>PRÊT À DEVENIR <span>PLUS FORT</span> ?</h2>
+                <p>Rejoins Iron Gym et transforme ta puissance</p>
+                <a href="index.html#contact" class="btn btn-primary">
+                    <span>Commencer maintenant</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="Assets/images/iron_gym_logo.jpg" alt="Iron Gym">
+                    <span>IRON GYM</span>
+                </div>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Iron Gym - Fitness Goals Family. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Bouton son de la vidéo de salle (la lecture auto impose le mode muet au départ)
+        const gymVideo = document.getElementById('gymVideo');
+        const soundToggle = document.getElementById('soundToggle');
+        soundToggle.addEventListener('click', () => {
+            gymVideo.muted = !gymVideo.muted;
+            soundToggle.querySelector('i').className = gymVideo.muted ? 'fas fa-volume-xmark' : 'fas fa-volume-high';
+            soundToggle.setAttribute('aria-label', gymVideo.muted ? 'Activer le son' : 'Couper le son');
+            if (!gymVideo.muted) gymVideo.play();
+        });
+
+        // Navigateur incapable de lire la vidéo : le fond d'origine reste, sans bouton son
+        gymVideo.querySelector('source').addEventListener('error', () => { soundToggle.hidden = true; });
+
+        // On met la vidéo en pause quand elle sort de l'écran
+        new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { gymVideo.play().catch(() => {}); }
+                else { gymVideo.pause(); }
+            });
+        }, { threshold: 0.25 }).observe(gymVideo.parentElement);
+    </script>
+
+    <!-- Bouton WhatsApp flottant
+         Numéro 06 79 24 22 30, au format international sans + ni espaces : 212679242230 -->
+    <a href="https://wa.me/212679242230?text=Bonjour%20Iron%20Gym%2C%20je%20souhaite%20des%20informations%20sur%20vos%20abonnements."
+       class="whatsapp-float" target="_blank" rel="noopener" aria-label="Ecrire sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span>Ecrire sur WhatsApp</span>
+    </a>
+</body>
+</html>
