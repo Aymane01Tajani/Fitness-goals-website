@@ -501,6 +501,11 @@ img {
     backdrop-filter: blur(10px);
 }
 
+/* Le badge porte le H1 (mots-clés SEO) : on neutralise le gras des titres */
+h1.hero-badge {
+    font-weight: inherit;
+}
+
 .hero-badge i {
     font-size: 0.75rem;
 }

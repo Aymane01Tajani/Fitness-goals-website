@@ -33,7 +33,7 @@ const LOCALISATIONS = {
     'iron-gym': {
         nom: 'Iron Gym',
         accent: 'steel',
-        page: 'IRON_GYM.HTML',
+        page: 'iron-gym.html',
         adresse: 'Iron Gym, Casablanca',
         ville: 'Casablanca, Maroc',
         horaires: 'Lun - Ven : 7h - 22h (ven. fermé 12h - 14h)<br>Sam : 7h - 20h<br>Dim : fermé',
@@ -47,7 +47,7 @@ const LOCALISATIONS = {
     chrifa: {
         nom: 'FG Performance Chrifa',
         accent: 'green',
-        page: 'FGP_CHRIFA.HTML',
+        page: 'fg-performance-chrifa.html',
         adresse: 'Fitness Goals, Hay Chrifa',
         ville: 'Casablanca, Maroc',
         horaires: 'Lun - Ven : 7h - 22h (ven. fermé 12h - 14h)<br>Sam : 7h - 20h<br>Dim : 8h - 14h',
@@ -61,7 +61,7 @@ const LOCALISATIONS = {
     mejdoub: {
         nom: 'FG Performance Mejdoub',
         accent: 'green',
-        page: 'FGP_MEJDOUB.HTML',
+        page: 'fg-performance-mejdoub.html',
         adresse: 'Fitness Goals Performance, Mejdoub',
         ville: 'Casablanca, Maroc',
         horaires: 'Lun - Ven : 7h - 22h (ven. fermé 12h - 14h)<br>Sam : 7h - 20h<br>Dim : 8h - 14h',

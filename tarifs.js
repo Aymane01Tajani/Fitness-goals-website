@@ -55,7 +55,7 @@ const TARIFS = {
     'iron-gym': {
         nom: 'Iron Gym',
         accent: 'steel',
-        page: 'IRON_GYM.HTML',
+        page: 'iron-gym.html',
         note: 'Musculation pure, powerlifting, ambiance old school.',
         formules: [
             {
@@ -97,7 +97,7 @@ const TARIFS = {
     chrifa: {
         nom: 'FG Performance Chrifa',
         accent: 'green',
-        page: 'FGP_CHRIFA.HTML',
+        page: 'fg-performance-chrifa.html',
         note: 'Centre haute performance — accès à la branche Mejdoub inclus.',
         formules: [
             {
@@ -147,7 +147,7 @@ const TARIFS = {
     mejdoub: {
         nom: 'FG Performance Mejdoub',
         accent: 'green',
-        page: 'FGP_MEJDOUB.HTML',
+        page: 'fg-performance-mejdoub.html',
         note: 'Centre athlétique — musculation, cardio et free weights.',
         formules: [
             {

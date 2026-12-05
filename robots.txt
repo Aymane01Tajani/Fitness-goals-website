@@ -1,0 +1,8 @@
+# Autorise tous les moteurs de recherche sur tout le site.
+# Note : ce fichier n'est lu par Google que s'il est à la racine du domaine
+# (ex. avec un nom de domaine personnalisé). Sur github.io, déclarer le
+# sitemap directement dans Google Search Console.
+User-agent: *
+Allow: /
+
+Sitemap: https://aymane01tajani.github.io/Fitness-goals-website/sitemap.xml

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plan du site pour Google / Bing. Si le site change d'adresse (nom de domaine),
+     remplacer https://aymane01tajani.github.io/Fitness-goals-website/ partout. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://aymane01tajani.github.io/Fitness-goals-website/</loc>
+    <lastmod>2026-11-01</lastmod>
+    <image:image><image:loc>https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/og/fitness-goals.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aymane01tajani.github.io/Fitness-goals-website/iron-gym.html</loc>
+    <lastmod>2026-11-01</lastmod>
+    <image:image><image:loc>https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/og/iron-gym.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-chrifa.html</loc>
+    <lastmod>2026-11-01</lastmod>
+    <image:image><image:loc>https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/og/fg-performance-chrifa.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-mejdoub.html</loc>
+    <lastmod>2026-11-01</lastmod>
+    <image:image><image:loc>https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/og/fg-performance-mejdoub.jpg</image:loc></image:image>
+  </url>
+</urlset>
