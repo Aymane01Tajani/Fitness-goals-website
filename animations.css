@@ -210,6 +210,40 @@ html.cursor-on .cursor-dot {
     opacity: 0;
 }
 
+/* Sur une photo : pastille pleine « VOIR » */
+.cursor-ring::after {
+    content: 'VOIR';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--black-deep);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.cursor-ring.view {
+    width: 84px;
+    height: 84px;
+    margin: -42px 0 0 -42px;
+    background: rgba(0, 229, 255, 0.92);
+    border-color: transparent;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.6);
+}
+
+.cursor-ring.view::after {
+    opacity: 1;
+}
+
+/* Le point central masquerait le texte « VOIR » */
+html.cursor-on .cursor-dot.view {
+    opacity: 0;
+}
+
 html.cursor-on,
 html.cursor-on body,
 html.cursor-on a,

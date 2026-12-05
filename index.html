@@ -147,7 +147,7 @@
           "@type": "ExerciseGym",
           "@id": "https://aymane01tajani.github.io/Fitness-goals-website/iron-gym.html#salle",
           "name": "Iron Gym by Fitness Goals",
-          "description": "Iron Gym, salle de musculation hardcore à Casablanca : free weights, machines professionnelles et coaching.",
+          "description": "Iron Gym, salle de musculation à Casablanca : free weights, machines professionnelles, piste d'athlétisme, cardio et coaching.",
           "url": "https://aymane01tajani.github.io/Fitness-goals-website/iron-gym.html",
           "image": "https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/og/iron-gym.jpg",
           "logo": "https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/iron_gym_logo.jpg",
@@ -606,14 +606,14 @@
                         <div class="salle-overlay"></div>
                     </div>
                     <div class="salle-content">
-                        <div class="salle-badge steel">Hardcore</div>
+                        <div class="salle-badge steel">Never Stop</div>
                         <h3 class="salle-name">Iron Gym</h3>
-                        <p class="salle-type">Musculation Pure</p>
+                        <p class="salle-type">Musculation Intense</p>
                         <ul class="salle-features">
-                            <li><i class="fas fa-dumbbell"></i> Musculation Intense</li>
-                            <li><i class="fas fa-weight-hanging"></i> Heavy Lifting</li>
-                            <li><i class="fas fa-fist-raised"></i> Powerlifting</li>
-                            <li><i class="fas fa-medal"></i> Old School</li>
+                            <li><i class="fas fa-dumbbell"></i> Free Weights</li>
+                            <li><i class="fas fa-gears"></i> Machines Pro</li>
+                            <li><i class="fas fa-person-running"></i> Piste &amp; Cardio</li>
+                            <li><i class="fas fa-bolt"></i> Cadre qui motive</li>
                         </ul>
                         <a href="iron-gym.html" class="salle-cta steel">
                             <span>Visiter</span>
@@ -940,51 +940,138 @@
         </div>
     </section>
 
-    <!-- Galerie Section -->
+    <!-- Galerie Section
+         Photos du shooting Fitness Goals, rangées par zone dans
+         Assets/images/fitness_goals/galerie/<zone>/ : chaque photo existe en
+         1600 px (plein écran) et en 600 px (grille, suffixe -600).
+         data-zone  = onglet auquel la photo appartient
+         data-forme = large (2x2), wide (2x1), tall (1x2) ou rien (1x1) sur mobile
+         La disposition sur grand écran est dans style.css (grid-template-areas). -->
     <section id="galerie" class="galerie">
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Notre Univers</span>
                 <h2 class="section-title">NOTRE <span class="accent">GALERIE</span></h2>
-                <p class="section-subtitle">Découvrez nos installations en images</p>
+                <p class="section-subtitle">Visite guidée de Fitness Goals, zone par zone</p>
             </div>
-            <div class="galerie-grid">
-                <div class="galerie-item large">
-                    <img src="Assets/images/fitness_goals/gallerie/fitness_goals_gallery.jpeg" alt="Salle Fitness Goals" loading="lazy">
-                    <div class="galerie-overlay">
-                        <span>Fitness Goals</span>
+
+            <div class="galerie-tabs" id="galerieTabs" role="tablist" aria-label="Filtrer la galerie par zone">
+                <span class="galerie-tabs-pill" aria-hidden="true"></span>
+                <button type="button" class="galerie-tab active" role="tab" aria-selected="true" data-filtre="tout">Tout <sup>12</sup></button>
+                <button type="button" class="galerie-tab" role="tab" aria-selected="false" data-filtre="musculation">Musculation <sup>5</sup></button>
+                <button type="button" class="galerie-tab" role="tab" aria-selected="false" data-filtre="combat">Combat &amp; Functional <sup>4</sup></button>
+                <button type="button" class="galerie-tab" role="tab" aria-selected="false" data-filtre="cardio">Cardio <sup>3</sup></button>
+            </div>
+
+            <div class="galerie-grid" id="galerieGrid" data-filtre="tout">
+                <figure class="galerie-item g-zf" data-zone="combat" data-forme="large">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/combat/zone-functional-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/combat/zone-functional-600.jpg 600w, Assets/images/fitness_goals/galerie/combat/zone-functional.jpg 1600w"
+                             sizes="(max-width: 900px) 100vw, 600px" width="600" height="400" loading="lazy"
+                             alt="Zone functional training sur gazon synthétique avec ring de boxe et murs graffiti, Fitness Goals Casablanca">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-hand-fist"></i>Combat &amp; Functional</span><span class="galerie-titre">Zone functional</span></figcaption>
                     </div>
-                </div>
-                <div class="galerie-item">
-                    <img src="Assets/images/fitness_goals/gallerie/cardio.jpeg" alt="Espace cardio" loading="lazy">
-                    <div class="galerie-overlay">
-                        <span>Espace Cardio</span>
+                </figure>
+                <figure class="galerie-item g-vl" data-zone="cardio" data-forme="tall">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/cardio/velos-led-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/cardio/velos-led-600.jpg 450w, Assets/images/fitness_goals/galerie/cardio/velos-led.jpg 1200w"
+                             sizes="(max-width: 900px) 50vw, 300px" width="450" height="600" loading="lazy"
+                             alt="Vélos de biking Life Fitness sous un plafond LED, logo lumineux Fitness Goals">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-heart-pulse"></i>Cardio</span><span class="galerie-titre">Vélos de biking</span></figcaption>
                     </div>
-                </div>
-                <div class="galerie-item">
-                    <img src="Assets/images/fitness_goals/gallerie/free_weights.jpeg" alt="Zone free weights" loading="lazy">
-                    <div class="galerie-overlay">
-                        <span>Free Weights</span>
+                </figure>
+                <figure class="galerie-item g-gr" data-zone="combat">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/combat/gazon-ring-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/combat/gazon-ring-600.jpg 600w, Assets/images/fitness_goals/galerie/combat/gazon-ring.jpg 1600w"
+                             sizes="(max-width: 900px) 50vw, 300px" width="600" height="400" loading="lazy"
+                             alt="Grande zone gazon menant au ring, murs peints « Don't get tired of training »">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-hand-fist"></i>Combat &amp; Functional</span><span class="galerie-titre">Gazon &amp; ring</span></figcaption>
                     </div>
-                </div>
-                <div class="galerie-item">
-                    <img src="Assets/images/fitness_goals/gallerie/combat.jpeg" alt="Zone combat" loading="lazy">
-                    <div class="galerie-overlay">
-                        <span>Zone Combat</span>
+                </figure>
+                <figure class="galerie-item g-ri" data-zone="combat">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/combat/ring-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/combat/ring-600.jpg 600w, Assets/images/fitness_goals/galerie/combat/ring.jpg 1600w"
+                             sizes="(max-width: 900px) 50vw, 300px" width="600" height="400" loading="lazy"
+                             alt="Ring de boxe et sacs de frappe de la zone combat">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-hand-fist"></i>Combat &amp; Functional</span><span class="galerie-titre">Ring de boxe</span></figcaption>
                     </div>
-                </div>
-                <div class="galerie-item tall">
-                    <img src="Assets/images/fitness_goals/gallerie/functional.jpeg" alt="Entraînement fonctionnel" loading="lazy">
-                    <div class="galerie-overlay">
-                        <span>Functional</span>
+                </figure>
+                <figure class="galerie-item g-wh" data-zone="musculation" data-forme="wide">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/musculation/work-hard-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/musculation/work-hard-600.jpg 600w, Assets/images/fitness_goals/galerie/musculation/work-hard.jpg 1600w"
+                             sizes="(max-width: 900px) 100vw, 600px" width="600" height="400" loading="lazy"
+                             alt="Néon « Work Hard », miroirs et rangées d'haltères">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-dumbbell"></i>Musculation</span><span class="galerie-titre">Zone Work Hard</span></figcaption>
                     </div>
-                </div>
-                <div class="galerie-item">
-                    <img src="Assets/images/fitness_goals/gallerie/vestiaire.jpeg" alt="Vestiaires" loading="lazy">
-                    <div class="galerie-overlay">
-                        <span>Vestiaires</span>
+                </figure>
+                <figure class="galerie-item g-sf" data-zone="combat" data-forme="wide">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/combat/sacs-de-frappe-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/combat/sacs-de-frappe-600.jpg 600w, Assets/images/fitness_goals/galerie/combat/sacs-de-frappe.jpg 1600w"
+                             sizes="(max-width: 900px) 100vw, 600px" width="600" height="400" loading="lazy"
+                             alt="Sacs de frappe au logo Fitness Goals devant le ring et les graffitis">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-hand-fist"></i>Combat &amp; Functional</span><span class="galerie-titre">Sacs de frappe</span></figcaption>
                     </div>
-                </div>
+                </figure>
+                <figure class="galerie-item g-pm" data-zone="musculation" data-forme="large">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/musculation/plateau-machines-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/musculation/plateau-machines-600.jpg 600w, Assets/images/fitness_goals/galerie/musculation/plateau-machines.jpg 1600w"
+                             sizes="(max-width: 900px) 100vw, 600px" width="600" height="400" loading="lazy"
+                             alt="Plateau de musculation : machines à charge libre, bancs et haltères">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-dumbbell"></i>Musculation</span><span class="galerie-titre">Plateau musculation</span></figcaption>
+                    </div>
+                </figure>
+                <figure class="galerie-item g-pr" data-zone="cardio" data-forme="tall">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/cardio/poulie-rose-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/cardio/poulie-rose-600.jpg 450w, Assets/images/fitness_goals/galerie/cardio/poulie-rose.jpg 1200w"
+                             sizes="(max-width: 900px) 50vw, 300px" width="450" height="600" loading="lazy"
+                             alt="Station multi-poulies rose sous les lignes LED">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-heart-pulse"></i>Cardio</span><span class="galerie-titre">Station multi-poulies</span></figcaption>
+                    </div>
+                </figure>
+                <figure class="galerie-item g-st" data-zone="cardio" data-forme="tall">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/cardio/stairmaster-mur-vegetal-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/cardio/stairmaster-mur-vegetal-600.jpg 450w, Assets/images/fitness_goals/galerie/cardio/stairmaster-mur-vegetal.jpg 1200w"
+                             sizes="(max-width: 900px) 50vw, 300px" width="450" height="600" loading="lazy"
+                             alt="Stairmasters Matrix devant un mur végétal">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-heart-pulse"></i>Cardio</span><span class="galerie-titre">Stairmasters &amp; mur végétal</span></figcaption>
+                    </div>
+                </figure>
+                <figure class="galerie-item g-mf" data-zone="musculation" data-forme="wide">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/musculation/mur-fitness-goals-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/musculation/mur-fitness-goals-600.jpg 600w, Assets/images/fitness_goals/galerie/musculation/mur-fitness-goals.jpg 1600w"
+                             sizes="(max-width: 900px) 100vw, 600px" width="600" height="357" loading="lazy"
+                             alt="Machines à charge libre devant le mur turquoise Fitness Goals">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-dumbbell"></i>Musculation</span><span class="galerie-titre">Charges libres</span></figcaption>
+                    </div>
+                </figure>
+                <figure class="galerie-item g-mg" data-zone="musculation">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/musculation/machines-geometrie-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/musculation/machines-geometrie-600.jpg 600w, Assets/images/fitness_goals/galerie/musculation/machines-geometrie.jpg 1600w"
+                             sizes="(max-width: 900px) 50vw, 300px" width="600" height="400" loading="lazy"
+                             alt="Machines de musculation devant les murs aux lignes géométriques">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-dumbbell"></i>Musculation</span><span class="galerie-titre">Machines pro</span></figcaption>
+                    </div>
+                </figure>
+                <figure class="galerie-item g-rd" data-zone="musculation">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/musculation/rack-disques-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/musculation/rack-disques-600.jpg 600w, Assets/images/fitness_goals/galerie/musculation/rack-disques.jpg 1600w"
+                             sizes="(max-width: 900px) 50vw, 300px" width="600" height="400" loading="lazy"
+                             alt="Rack à disques et machines guidées">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-dumbbell"></i>Musculation</span><span class="galerie-titre">Rack à disques</span></figcaption>
+                    </div>
+                </figure>
             </div>
         </div>
     </section>

@@ -10,10 +10,11 @@
     --green-glow: #00FF41;
     --green-dark: #32CD32;
     
-    /* Iron Gym - Steel */
-    --steel-blue: #4A90B8;
+    /* Iron Gym - Turquoise (nom historique « steel » conservé : il est
+       utilisé par les classes et par tarifs.js / localisations.js) */
+    --steel-blue: #1EB4D2;
     --chrome: #8A9BAE;
-    --steel-dark: #5C6B7A;
+    --steel-dark: #0B6E86;
     
     /* Neutres */
     --black-deep: #030303;
@@ -38,7 +39,7 @@
     /* Shadows */
     --shadow-cyan: 0 0 30px rgba(0, 229, 255, 0.3);
     --shadow-green: 0 0 30px rgba(57, 255, 20, 0.3);
-    --shadow-steel: 0 0 30px rgba(74, 144, 184, 0.3);
+    --shadow-steel: 0 0 30px rgba(30, 180, 210, 0.3);
     
     /* Typography */
     --font-display: 'Orbitron', sans-serif;
@@ -442,7 +443,7 @@ img {
     background: 
         radial-gradient(ellipse at 20% 50%, rgba(0, 229, 255, 0.15) 0%, transparent 50%),
         radial-gradient(ellipse at 80% 50%, rgba(57, 255, 20, 0.1) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 100%, rgba(74, 144, 184, 0.1) 0%, transparent 50%);
+        radial-gradient(ellipse at 50% 100%, rgba(30, 180, 210, 0.1) 0%, transparent 50%);
     z-index: 2;
 }
 
@@ -762,7 +763,7 @@ section {
 }
 
 .salle-badge.steel {
-    background: rgba(74, 144, 184, 0.2);
+    background: rgba(30, 180, 210, 0.2);
     color: var(--steel-blue);
 }
 
@@ -861,7 +862,7 @@ section {
 }
 
 .salle-glow.steel {
-    background: radial-gradient(ellipse, rgba(74, 144, 184, 0.15) 0%, transparent 70%);
+    background: radial-gradient(ellipse, rgba(30, 180, 210, 0.15) 0%, transparent 70%);
 }
 
 .salle-card:hover .salle-glow {
@@ -1428,7 +1429,9 @@ section {
     align-items: center;
     justify-content: center;
     padding: 4rem 5rem;
-    background: rgba(0, 0, 0, 0.92);
+    background: rgba(0, 0, 0, 0.94);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--transition-medium), visibility var(--transition-medium);
@@ -1486,103 +1489,452 @@ section {
 }
 
 .visionneuse-close { top: 1.25rem; right: 1.25rem; }
+
+.visionneuse-cadre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.visionneuse-cadre.depuis-droite { animation: visionneuse-droite 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.visionneuse-cadre.depuis-gauche { animation: visionneuse-gauche 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes visionneuse-droite {
+    from { opacity: 0; transform: translateX(60px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes visionneuse-gauche {
+    from { opacity: 0; transform: translateX(-60px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+.visionneuse-compteur {
+    position: absolute;
+    top: 1.6rem;
+    left: 1.6rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: var(--white-muted);
+    letter-spacing: 0.1em;
+}
+
+.visionneuse-compteur strong {
+    font-size: 1.3rem;
+    color: var(--cyan-neon);
+}
+
+.visionneuse-compteur span {
+    margin-left: 0.8rem;
+    padding-left: 0.8rem;
+    border-left: 1px solid var(--glass-border);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white-soft);
+}
 .visionneuse-prev  { left: 1.25rem; top: 50%; transform: translateY(-50%); }
 .visionneuse-next  { right: 1.25rem; top: 50%; transform: translateY(-50%); }
 
 /* ===== GALERIE SECTION ===== */
+/* Grille filtrable par zone. Sur grand écran, la disposition de chaque
+   onglet est dessinée avec grid-template-areas (un nom = une photo,
+   voir les classes g-xx dans index.html). Sur mobile, la grille passe
+   en 2 colonnes et chaque photo prend la place indiquée par data-forme. */
 .galerie {
     background: var(--black-deep);
+    --acc: var(--cyan-neon);
+    --acc-rgb: 0, 229, 255;
+    --acc-grad: var(--gradient-cyan);
 }
 
+/* --- Onglets de zone (même principe que les onglets tarifs) --- */
+.galerie-tabs {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 2.5rem;
+    padding: 0.4rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+}
+
+.galerie-tabs-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50px;
+    background: var(--acc-grad);
+    box-shadow: 0 0 25px rgba(var(--acc-rgb), 0.45);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.galerie-tabs-pill.ready {
+    opacity: 1;
+}
+
+.galerie-tab {
+    position: relative;
+    z-index: 1;
+    padding: 0.75rem 1.4rem;
+    background: none;
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--transition-medium);
+}
+
+.galerie-tab sup {
+    margin-left: 0.15rem;
+    font-size: 0.65rem;
+    opacity: 0.7;
+}
+
+.galerie-tab:hover {
+    color: var(--white);
+}
+
+.galerie-tab.active {
+    color: var(--black-deep);
+}
+
+/* --- Grille --- */
 .galerie-grid {
     display: grid;
+    gap: 1rem;
     grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 250px);
-    gap: 1.5rem;
+    grid-template-rows: repeat(6, 230px);
+    grid-template-areas:
+        "zf zf vl gr"
+        "zf zf vl ri"
+        "wh wh sf sf"
+        "pm pm pr st"
+        "pm pm pr st"
+        "mf mf mg rd";
 }
 
+.galerie-grid[data-filtre="musculation"] {
+    grid-template-rows: repeat(2, 230px);
+    grid-template-areas:
+        "pm pm wh mf"
+        "pm pm mg rd";
+}
+
+.galerie-grid[data-filtre="combat"] {
+    grid-template-rows: repeat(2, 230px);
+    grid-template-areas:
+        "zf zf sf sf"
+        "zf zf gr ri";
+}
+
+.galerie-grid[data-filtre="cardio"] {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+        "vl pr st"
+        "vl pr st";
+    grid-template-rows: repeat(2, 260px);
+}
+
+.g-zf { grid-area: zf; }
+.g-vl { grid-area: vl; }
+.g-gr { grid-area: gr; }
+.g-ri { grid-area: ri; }
+.g-wh { grid-area: wh; }
+.g-sf { grid-area: sf; }
+.g-pm { grid-area: pm; }
+.g-pr { grid-area: pr; }
+.g-st { grid-area: st; }
+.g-mf { grid-area: mf; }
+.g-mg { grid-area: mg; }
+.g-rd { grid-area: rd; }
+
+.galerie-item.is-hidden {
+    display: none;
+}
+
+/* --- Tuile --- */
 .galerie-item {
     position: relative;
+    margin: 0;
+    transform-origin: 0 0; /* requis par l'animation de filtrage (script.js) */
     border-radius: 20px;
     overflow: hidden;
     background: var(--black-card);
     border: 1px solid var(--glass-border);
     cursor: pointer;
-    transition: all var(--transition-medium);
+    transition: border-color var(--transition-medium),
+                box-shadow var(--transition-medium),
+                filter 0.5s ease;
 }
 
-.galerie-item:hover {
-    transform: scale(1.02);
-    border-color: var(--cyan-neon);
-    box-shadow: var(--shadow-cyan);
-}
-
-.galerie-item.large {
-    grid-column: span 2;
-}
-
-.galerie-item.tall {
-    grid-row: span 2;
-}
-
-.galerie-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    background: linear-gradient(135deg, var(--gray-dark) 0%, var(--black-card) 100%);
-}
-
-.galerie-placeholder i {
-    font-size: 3rem;
-    color: var(--cyan-neon);
-    opacity: 0.5;
-}
-
-.galerie-placeholder span {
-    font-size: 1rem;
-    color: var(--white-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+.galerie-inner {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
 }
 
 .galerie-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--transition-slow);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.galerie-item:hover img {
-    transform: scale(1.1);
-}
-
-.galerie-overlay {
+.galerie-item figcaption {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 50%);
+    inset: auto 0 0 0;
     display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 1.5rem;
-    opacity: 0;
-    transition: opacity var(--transition-medium);
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 3rem 1.25rem 1.1rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+    pointer-events: none;
 }
 
-.galerie-item:hover .galerie-overlay {
-    opacity: 1;
-}
-
-.galerie-overlay span {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--white);
+.galerie-zone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    color: var(--acc);
+}
+
+.galerie-titre {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+}
+
+.galerie-item[data-forme="large"] .galerie-titre {
+    font-size: 1.35rem;
+}
+
+/* Icône « agrandir » en haut à droite */
+.galerie-item::after {
+    content: '\f065';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    color: var(--white);
+    font-size: 0.85rem;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity var(--transition-medium), transform var(--transition-medium);
+}
+
+/* Survol (souris uniquement) : la tuile s'allume, les autres s'éteignent */
+@media (hover: hover) {
+    .galerie-item figcaption {
+        transform: translateY(35%);
+        opacity: 0;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .galerie-item:hover figcaption,
+    .galerie-item:focus-visible figcaption {
+        transform: none;
+        opacity: 1;
+    }
+
+    .galerie-item:hover::after,
+    .galerie-item:focus-visible::after {
+        opacity: 1;
+        transform: none;
+    }
+
+    .galerie-item:hover,
+    .galerie-item:focus-visible {
+        border-color: var(--acc);
+        box-shadow: 0 0 35px rgba(var(--acc-rgb), 0.35);
+    }
+
+    .galerie-item:hover img {
+        transform: scale(1.08);
+    }
+
+    .galerie-grid:hover .galerie-item:not(:hover) {
+        filter: brightness(0.45) saturate(0.6);
+    }
+}
+
+.galerie-item:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 3px;
+}
+
+/* --- Entrée au scroll : rideau qui s'ouvre + dézoom ---
+   Le rideau (clip-path) est posé sur .galerie-inner et non sur la tuile :
+   une tuile entièrement masquée aurait une surface visible nulle pour
+   l'IntersectionObserver, qui ne la verrait jamais entrer à l'écran. */
+html.js-anim .galerie-item:not(.in-view) {
+    background: transparent;
+    border-color: transparent;
+}
+
+html.js-anim .galerie-item.in-view {
+    transition: border-color 0.6s ease calc(var(--r, 0) * 90ms + 0.5s),
+                background 0.6s ease calc(var(--r, 0) * 90ms + 0.5s),
+                box-shadow var(--transition-medium),
+                filter 0.5s ease;
+}
+
+html.js-anim .galerie-item.in-view.settled {
+    transition: border-color var(--transition-medium),
+                box-shadow var(--transition-medium),
+                filter 0.5s ease;
+}
+
+html.js-anim .galerie-inner {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.1s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--r, 0) * 90ms);
+}
+
+html.js-anim .galerie-item img {
+    transform: scale(1.3);
+    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--r, 0) * 90ms);
+}
+
+html.js-anim .galerie-item.in-view .galerie-inner {
+    clip-path: inset(0 0 0 0);
+}
+
+html.js-anim .galerie-item.in-view img {
+    transform: none;
+}
+
+/* Une fois entrée, la tuile retrouve un zoom de survol rapide */
+html.js-anim .galerie-item.settled img {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+    html.js-anim .galerie-item.settled:hover img {
+        transform: scale(1.08);
+    }
+}
+
+/* Grandes tuiles : lent mouvement de caméra (effet Ken Burns) */
+html.js-anim .galerie-item.settled[data-forme="large"] img {
+    animation: galerie-kenburns 18s ease-in-out infinite alternate;
+}
+
+@keyframes galerie-kenburns {
+    from { transform: scale(1) translate(0, 0); }
+    to   { transform: scale(1.1) translate(-2%, -1.5%); }
+}
+
+/* --- Tablette / mobile : 2 colonnes, place selon data-forme --- */
+@media (max-width: 900px) {
+    .galerie-grid,
+    .galerie-grid[data-filtre] {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas: none;
+        grid-template-rows: none;
+        grid-auto-rows: 150px;
+        grid-auto-flow: dense;
+        gap: 0.6rem;
+    }
+
+    .galerie-item {
+        grid-area: auto;
+        border-radius: 14px;
+    }
+
+    .galerie-item[data-forme="large"] { grid-column: span 2; grid-row: span 2; }
+    .galerie-item[data-forme="wide"]  { grid-column: span 2; }
+    .galerie-item[data-forme="tall"]  { grid-row: span 2; }
+
+    /* Cardio : 3 photos verticales, la première en grand */
+    .galerie-grid[data-filtre="cardio"] .g-vl {
+        grid-column: span 2;
+        grid-row: span 3;
+    }
+
+    .galerie-item figcaption {
+        padding: 2rem 0.8rem 0.7rem;
+    }
+
+    .galerie-titre,
+    .galerie-item[data-forme="large"] .galerie-titre {
+        font-size: 0.8rem;
+    }
+
+    .galerie-zone {
+        font-size: 0.6rem;
+    }
+
+    /* Les petites tuiles n'affichent que le titre */
+    .galerie-item:not([data-forme]) .galerie-zone {
+        display: none;
+    }
+
+    .galerie-tabs {
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-bottom: 1.5rem;
+    }
+
+    .galerie-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .galerie-tab {
+        padding: 0.65rem 1rem;
+        font-size: 0.88rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .galerie-grid,
+    .galerie-grid[data-filtre] {
+        grid-auto-rows: 120px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js-anim .galerie-inner,
+    html.js-anim .galerie-item img {
+        clip-path: none;
+        transform: none;
+        transition: none;
+        animation: none !important;
+    }
 }
 
 /* ===== TARIFS SECTION ===== */
@@ -1603,7 +1955,7 @@ section {
 
 .tarifs[data-accent="steel"] {
     --acc: var(--steel-blue);
-    --acc-rgb: 74, 144, 184;
+    --acc-rgb: 30, 180, 210;
     --acc-grad: var(--gradient-steel);
 }
 
@@ -2373,10 +2725,6 @@ section {
         grid-template-columns: 1fr 1fr;
     }
     
-    .galerie-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .salles-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -2448,21 +2796,6 @@ section {
         max-width: 400px;
     }
 
-    .galerie-grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-    }
-    
-    .galerie-item.large,
-    .galerie-item.tall {
-        grid-column: auto;
-        grid-row: auto;
-    }
-    
-    .galerie-item {
-        height: 180px;
-    }
-    
     .footer-content {
         grid-template-columns: 1fr;
         text-align: center;
@@ -2558,7 +2891,7 @@ section {
 
 .localisation[data-accent="steel"] {
     --acc: var(--steel-blue);
-    --acc-rgb: 74, 144, 184;
+    --acc-rgb: 30, 180, 210;
     --acc-grad: var(--gradient-steel);
 }
 

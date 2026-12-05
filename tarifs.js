@@ -56,7 +56,7 @@ const TARIFS = {
         nom: 'Iron Gym',
         accent: 'steel',
         page: 'iron-gym.html',
-        note: 'Musculation pure, powerlifting, ambiance old school.',
+        note: 'Free weights, machines pro, piste et cardio, dans une salle qui motive.',
         formules: [
             {
                 duree: '1 Mois', mois: 1, prix: 250,

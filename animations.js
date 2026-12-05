@@ -116,7 +116,9 @@
     const sourisFine = window.matchMedia('(pointer: fine)').matches;
     const ring = document.getElementById('cursorRing');
     const dot = document.getElementById('cursorDot');
-    const SELECTEUR_CLIQUABLE = 'a, button, .hamburger, .section-dot, .moment-item, input[type="submit"]';
+    const SELECTEUR_CLIQUABLE = 'a, button, .hamburger, .section-dot, .moment-item, .galerie-item, input[type="submit"]';
+    // Sur une photo, l'anneau devient une pastille « VOIR »
+    const SELECTEUR_VOIR = '.galerie-item, .moment-item';
     const SELECTEUR_AIMANT = '.btn, .nav-cta, .tarif-cta, .salle-cta, .form-submit, .pricing-cta';
 
     let souris = { x: 0, y: 0 };
@@ -137,6 +139,9 @@
             const cible = e.target.closest(SELECTEUR_CLIQUABLE);
             ring.classList.toggle('hot', !!cible);
             dot.classList.toggle('hot', !!cible);
+            const surPhoto = !!e.target.closest(SELECTEUR_VOIR);
+            ring.classList.toggle('view', surPhoto);
+            dot.classList.toggle('view', surPhoto);
 
             // Aimantation : le bouton se décale vers le curseur
             const aimant = e.target.closest(SELECTEUR_AIMANT);
@@ -184,7 +189,8 @@
     /* ========== 4. RÉVÉLATIONS AU SCROLL ========== */
     const A_REVELER = [
         '.salle-card', '.activite-card', '.coach-card',
-        '.pourquoi-feature', '.pourquoi-visual', '.moment-bloc', '.galerie-item',
+        // .galerie-item a sa propre entrée en rideau (script.js)
+        '.pourquoi-feature', '.pourquoi-visual', '.moment-bloc',
         '.contact-item', '.contact-form-wrapper', '.section-header'
     ].join(', ');
 

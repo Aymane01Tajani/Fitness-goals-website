@@ -119,7 +119,7 @@ function createParticles() {
         particle.style.animationDelay = `${Math.random() * 15}s`;
         particle.style.animationDuration = `${15 + Math.random() * 10}s`;
         
-        const colors = ['#00E5FF', '#39FF14', '#4A90B8'];
+        const colors = ['#00E5FF', '#39FF14', '#1EB4D2'];
         particle.style.background = colors[Math.floor(Math.random() * colors.length)];
         particle.style.boxShadow = `0 0 10px ${particle.style.background}`;
         
@@ -576,10 +576,201 @@ if (locSection && locTabs && locMap && locPanel && typeof LOCALISATIONS !== 'und
     window.addEventListener('load', placerLocPill);
     if (document.fonts) document.fonts.ready.then(placerLocPill);
 }
-// ===== VISIONNEUSE PHOTOS / VIDÉOS (section Pourquoi nous) =====
-// Chaque .moment-item contient une <img> ou une <video> : un clic l'ouvre en grand,
-// les flèches font défiler les éléments du même bloc.
-const momentItems = document.querySelectorAll('.moment-item');
+// ===== GALERIE FILTRABLE PAR ZONE =====
+// Onglets Tout / Musculation / Combat / Cardio. Au changement d'onglet,
+// les photos qui restent glissent vers leur nouvelle place (technique
+// FLIP : on mesure avant et après, puis on anime l'écart), celles qui
+// arrivent s'ouvrent en rideau comme à l'entrée dans l'écran.
+const galerieGrid = document.getElementById('galerieGrid');
+const galerieTabs = document.getElementById('galerieTabs');
+
+if (galerieGrid && galerieTabs) {
+    const tuiles = Array.from(galerieGrid.querySelectorAll('.galerie-item'));
+    const ongletsGalerie = Array.from(galerieTabs.querySelectorAll('.galerie-tab'));
+    const galeriePill = galerieTabs.querySelector('.galerie-tabs-pill');
+    const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        || !document.documentElement.classList.contains('js-anim');
+    const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const DUREE_RIDEAU = 1600; // doit couvrir les transitions de style.css
+    let filtreActif = 'tout';
+    let enCours = false;
+
+    function placerGaleriePill() {
+        const actif = galerieTabs.querySelector('.galerie-tab.active');
+        if (!actif || !galeriePill) return;
+        galeriePill.style.width = `${actif.offsetWidth}px`;
+        galeriePill.style.height = `${actif.offsetHeight}px`;
+        galeriePill.style.transform = `translate(${actif.offsetLeft}px, ${actif.offsetTop}px)`;
+        galeriePill.classList.add('ready');
+    }
+
+    // Chrome ne télécharge pas une image « lazy » tant qu'elle est masquée
+    // par le rideau : on lance donc le chargement nous-mêmes.
+    const chargerImages = () => tuiles.forEach(t => {
+        const img = t.querySelector('img');
+        if (img && img.loading !== 'eager') img.loading = 'eager';
+    });
+
+    // Promesse résolue quand la photo est prête (1,5 s maximum)
+    const imagePrete = (img) => {
+        if (!img || (img.complete && img.naturalWidth)) return Promise.resolve();
+        const decodage = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+        return Promise.race([decodage, new Promise(r => setTimeout(r, 1500))]);
+    };
+
+    // Ouvre le rideau d'une tuile une fois sa photo prête, puis lui rend
+    // le zoom de survol rapide
+    function ouvrirTuile(tuile, rang) {
+        const img = tuile.querySelector('img');
+        if (img) img.loading = 'eager';
+        imagePrete(img).then(() => {
+            tuile.style.setProperty('--r', rang);
+            tuile.classList.add('in-view');
+            clearTimeout(tuile._installee);
+            tuile._installee = setTimeout(() => tuile.classList.add('settled'), DUREE_RIDEAU + rang * 90);
+        });
+    }
+
+    // --- Entrée au scroll ---
+    let observateurGalerie = null;
+    if (calme || !('IntersectionObserver' in window)) {
+        tuiles.forEach(t => t.classList.add('in-view', 'settled'));
+    } else {
+        // Préchargement quand la galerie approche (avant que les rideaux s'ouvrent)
+        const observateurApproche = new IntersectionObserver((entrees) => {
+            if (!entrees.some(e => e.isIntersecting)) return;
+            chargerImages();
+            observateurApproche.disconnect();
+        }, { rootMargin: '1200px 0px' });
+        observateurApproche.observe(galerieGrid);
+
+        observateurGalerie = new IntersectionObserver((entrees) => {
+            // Cascade entre les tuiles qui apparaissent ensemble
+            entrees.filter(e => e.isIntersecting).forEach((e, i) => {
+                ouvrirTuile(e.target, i);
+                observateurGalerie.unobserve(e.target);
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+        tuiles.forEach(t => observateurGalerie.observe(t));
+    }
+
+    const appartient = (tuile, filtre) => filtre === 'tout' || tuile.dataset.zone === filtre;
+
+    function filtrer(filtre) {
+        if (filtre === filtreActif || enCours) return;
+        filtreActif = filtre;
+
+        ongletsGalerie.forEach(o => {
+            const actif = o.dataset.filtre === filtre;
+            o.classList.toggle('active', actif);
+            o.setAttribute('aria-selected', actif ? 'true' : 'false');
+        });
+        placerGaleriePill();
+
+        if (calme) {
+            galerieGrid.dataset.filtre = filtre;
+            tuiles.forEach(t => t.classList.toggle('is-hidden', !appartient(t, filtre)));
+            return;
+        }
+
+        enCours = true;
+        const visiblesAvant = tuiles.filter(t => !t.classList.contains('is-hidden'));
+        const sortantes = visiblesAvant.filter(t => !appartient(t, filtre));
+
+        // 1. Les photos qui quittent la grille s'effacent
+        const sorties = sortantes.map(t => t.animate(
+            [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.94)' }],
+            { duration: 220, easing: 'ease-in', fill: 'forwards' }
+        ).finished);
+
+        Promise.all(sorties).then(() => {
+            // 2. Mesure « avant »
+            const avant = new Map(visiblesAvant.map(t => [t, t.getBoundingClientRect()]));
+            const hauteurAvant = galerieGrid.offsetHeight;
+
+            // 3. Nouvelle disposition
+            galerieGrid.dataset.filtre = filtre;
+            const entrantes = [];
+            tuiles.forEach(t => {
+                const garde = appartient(t, filtre);
+                const etaitCachee = t.classList.contains('is-hidden');
+                t.getAnimations().forEach(a => a.cancel());
+                if (garde && etaitCachee) {
+                    // Rideau refermé avant réaffichage, pour qu'il se rouvre
+                    t.classList.remove('in-view', 'settled');
+                    observateurGalerie?.unobserve(t);
+                    entrantes.push(t);
+                }
+                t.classList.toggle('is-hidden', !garde);
+            });
+            const hauteurApres = galerieGrid.offsetHeight;
+
+            // 4. Les photos restantes partent de leur ancienne place
+            const animations = [];
+            tuiles.forEach(t => {
+                const r0 = avant.get(t);
+                if (!r0 || t.classList.contains('is-hidden')) return;
+                t.classList.add('in-view', 'settled');
+                const r = t.getBoundingClientRect();
+                const sx = r0.width / r.width;
+                const sy = r0.height / r.height;
+                const dx = r0.left - r.left;
+                const dy = r0.top - r.top;
+                if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) return;
+
+                animations.push(t.animate(
+                    [{ transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` }, { transform: 'none' }],
+                    { duration: 750, easing: EASE }
+                ).finished);
+                // Contre-échelle du contenu : la photo n'est pas déformée,
+                // c'est le cadre qui se redimensionne autour d'elle
+                t.querySelector('.galerie-inner')?.animate(
+                    [{ transform: `scale(${1 / sx}, ${1 / sy})` }, { transform: 'none' }],
+                    { duration: 750, easing: EASE }
+                );
+            });
+
+            // 5. Les nouvelles s'ouvrent en rideau, en cascade
+            requestAnimationFrame(() => {
+                entrantes.forEach((t, i) => ouvrirTuile(t, i + 2));
+            });
+
+            // 6. La hauteur de la grille suit en douceur
+            if (Math.abs(hauteurAvant - hauteurApres) > 1) {
+                galerieGrid.animate(
+                    [{ height: `${hauteurAvant}px` }, { height: `${hauteurApres}px` }],
+                    { duration: 750, easing: EASE }
+                );
+            }
+
+            return Promise.all(animations);
+        }).catch(() => {}).finally(() => {
+            enCours = false;
+        });
+    }
+
+    ongletsGalerie.forEach(o => o.addEventListener('click', () => filtrer(o.dataset.filtre)));
+
+    // Flèches gauche/droite entre les onglets
+    galerieTabs.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        const i = ongletsGalerie.findIndex(o => o.classList.contains('active'));
+        const suivant = ongletsGalerie[(i + (e.key === 'ArrowRight' ? 1 : -1) + ongletsGalerie.length) % ongletsGalerie.length];
+        suivant.focus();
+        filtrer(suivant.dataset.filtre);
+    });
+
+    placerGaleriePill();
+    window.addEventListener('resize', placerGaleriePill);
+    window.addEventListener('load', placerGaleriePill);
+    if (document.fonts) document.fonts.ready.then(placerGaleriePill);
+}
+
+// ===== VISIONNEUSE PHOTOS / VIDÉOS (Galerie + section Pourquoi nous) =====
+// Chaque .moment-item / .galerie-item contient une <img> ou une <video> :
+// un clic l'ouvre en grand ; flèches, clavier ou glissement au doigt font
+// défiler les éléments du même bloc (dans la galerie : ceux de l'onglet actif).
+const momentItems = document.querySelectorAll('.moment-item, .galerie-item');
 
 if (momentItems.length) {
     const sansAnimation = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -588,7 +779,9 @@ if (momentItems.length) {
     visionneuse.className = 'visionneuse';
     visionneuse.setAttribute('role', 'dialog');
     visionneuse.setAttribute('aria-modal', 'true');
+    visionneuse.setAttribute('aria-label', 'Visionneuse');
     visionneuse.innerHTML = `
+        <div class="visionneuse-compteur" aria-live="polite"></div>
         <button type="button" class="visionneuse-close" aria-label="Fermer"><i class="fas fa-xmark"></i></button>
         <button type="button" class="visionneuse-prev" aria-label="Précédent"><i class="fas fa-chevron-left"></i></button>
         <button type="button" class="visionneuse-next" aria-label="Suivant"><i class="fas fa-chevron-right"></i></button>
@@ -596,6 +789,7 @@ if (momentItems.length) {
     `;
     document.body.appendChild(visionneuse);
     const zoneMedia = visionneuse.querySelector('.visionneuse-media');
+    const compteur = visionneuse.querySelector('.visionneuse-compteur');
     const btnPrev = visionneuse.querySelector('.visionneuse-prev');
     const btnNext = visionneuse.querySelector('.visionneuse-next');
 
@@ -607,9 +801,26 @@ if (momentItems.length) {
     const sourceVideo = (video) =>
         (video.getAttribute('src') || video.querySelector('source')?.getAttribute('src') || '').split('#')[0];
 
-    function afficher(item) {
+    // Version la plus grande annoncée dans le srcset (la grille charge la petite)
+    const sourceHD = (img) => {
+        const candidats = (img.getAttribute('srcset') || '').split(',').map(s => s.trim().split(/\s+/)[0]).filter(Boolean);
+        return candidats.length ? candidats[candidats.length - 1] : (img.currentSrc || img.src);
+    };
+
+    const legendeDe = (item) =>
+        item.querySelector('.galerie-titre')?.textContent || item.querySelector('figcaption')?.textContent || '';
+
+    const deuxChiffres = (n) => String(n).padStart(2, '0');
+
+    function precharger(item) {
+        const img = item?.querySelector('img');
+        if (img) new Image().src = sourceHD(img);
+    }
+
+    function afficher(item, sens = 0) {
         const video = item.querySelector('video');
-        const legende = item.querySelector('figcaption')?.textContent || '';
+        const legende = legendeDe(item);
+        const zone = item.querySelector('.galerie-zone')?.textContent || '';
         let media;
 
         if (video) {
@@ -621,29 +832,59 @@ if (momentItems.length) {
         } else {
             const img = item.querySelector('img');
             media = document.createElement('img');
+            // La vignette déjà chargée s'affiche tout de suite, la HD la remplace
             media.src = img.currentSrc || img.src;
             media.alt = img.alt;
+            const hd = sourceHD(img);
+            if (hd && hd !== media.src) {
+                const chargeur = new Image();
+                chargeur.onload = () => { media.src = hd; };
+                chargeur.src = hd;
+            }
         }
 
-        zoneMedia.replaceChildren(media);
+        const cadre = document.createElement('div');
+        cadre.className = 'visionneuse-cadre';
+        if (!sansAnimation && sens) cadre.classList.add(sens > 0 ? 'depuis-droite' : 'depuis-gauche');
+        cadre.appendChild(media);
         if (legende) {
             const p = document.createElement('p');
             p.textContent = legende;
-            zoneMedia.appendChild(p);
+            cadre.appendChild(p);
         }
+        zoneMedia.replaceChildren(cadre);
 
         const plusieurs = groupe.length > 1;
         btnPrev.hidden = !plusieurs;
         btnNext.hidden = !plusieurs;
+        compteur.innerHTML = plusieurs
+            ? `<strong>${deuxChiffres(position + 1)}</strong> / ${deuxChiffres(groupe.length)}${zone ? `<span>${zone}</span>` : ''}`
+            : '';
+
+        if (plusieurs) {
+            precharger(groupe[(position + 1) % groupe.length]);
+            precharger(groupe[(position - 1 + groupe.length) % groupe.length]);
+        }
     }
 
     function ouvrir(item) {
-        groupe = Array.from(item.closest('.moment-grid')?.querySelectorAll('.moment-item') || [item]);
-        position = groupe.indexOf(item);
+        const conteneur = item.closest('.moment-grid, .galerie-grid');
+        groupe = conteneur
+            ? Array.from(conteneur.querySelectorAll('.moment-item, .galerie-item')).filter(el => !el.classList.contains('is-hidden'))
+            : [item];
+        // Ordre de lecture à l'écran (ligne puis colonne), qui diffère de
+        // l'ordre du HTML quand la grille place les photos par zones
+        const rects = new Map(groupe.map(el => [el, el.getBoundingClientRect()]));
+        groupe.sort((a, b) =>
+            (Math.round(rects.get(a).top) - Math.round(rects.get(b).top)) ||
+            (rects.get(a).left - rects.get(b).left));
+        position = Math.max(groupe.indexOf(item), 0);
         declencheur = item;
         afficher(item);
         visionneuse.classList.add('open');
         document.body.style.overflow = 'hidden';
+        // La souris n'a pas bougé : on retire la pastille « VOIR » restée affichée
+        document.querySelectorAll('.cursor-ring, .cursor-dot').forEach(c => c.classList.remove('view', 'hot'));
         visionneuse.querySelector('.visionneuse-close').focus();
     }
 
@@ -656,15 +897,14 @@ if (momentItems.length) {
 
     function defiler(sens) {
         position = (position + sens + groupe.length) % groupe.length;
-        afficher(groupe[position]);
+        afficher(groupe[position], sens);
     }
 
     momentItems.forEach(item => {
         const video = item.querySelector('video');
         item.tabIndex = 0;
         item.setAttribute('role', 'button');
-        item.setAttribute('aria-label',
-            `${video ? 'Voir la vidéo' : 'Voir la photo'} : ${item.querySelector('figcaption')?.textContent || ''}`);
+        item.setAttribute('aria-label', `${video ? 'Voir la vidéo' : 'Voir la photo'} : ${legendeDe(item)}`);
 
         item.addEventListener('click', () => ouvrir(item));
         item.addEventListener('keydown', (e) => {
@@ -688,7 +928,7 @@ if (momentItems.length) {
     btnPrev.addEventListener('click', () => defiler(-1));
     btnNext.addEventListener('click', () => defiler(1));
     visionneuse.addEventListener('click', (e) => {
-        if (e.target === visionneuse) fermer();
+        if (e.target === visionneuse || e.target === zoneMedia) fermer();
     });
 
     document.addEventListener('keydown', (e) => {
@@ -697,4 +937,25 @@ if (momentItems.length) {
         else if (e.key === 'ArrowLeft' && groupe.length > 1) defiler(-1);
         else if (e.key === 'ArrowRight' && groupe.length > 1) defiler(1);
     });
+
+    // Glissement au doigt (mobile) : gauche/droite pour défiler, bas pour fermer
+    let toucheX = null;
+    let toucheY = null;
+    visionneuse.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1 || e.target.closest('video')) return;
+        toucheX = e.touches[0].clientX;
+        toucheY = e.touches[0].clientY;
+    }, { passive: true });
+
+    visionneuse.addEventListener('touchend', (e) => {
+        if (toucheX === null) return;
+        const dx = e.changedTouches[0].clientX - toucheX;
+        const dy = e.changedTouches[0].clientY - toucheY;
+        toucheX = toucheY = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && groupe.length > 1) {
+            defiler(dx < 0 ? 1 : -1);
+        } else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) {
+            fermer();
+        }
+    }, { passive: true });
 }
