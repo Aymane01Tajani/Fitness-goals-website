@@ -1,3 +1,4 @@
 # Fichiers locaux de l'outil Cloudflare (wrangler)
 .wrangler/
 node_modules/
+outils/.cache-fontawesome/

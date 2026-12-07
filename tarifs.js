@@ -2,8 +2,12 @@
    FITNESS GOALS — GRILLE TARIFAIRE
    ------------------------------------------------------------
    TOUS LES PRIX DU SITE SONT DANS CE SEUL FICHIER.
-   Pour changer un tarif : modifiez la valeur "prix" et
-   enregistrez. Rien d'autre à toucher.
+   Pour changer un tarif : modifiez la valeur "prix", enregistrez,
+   puis lancez à la racine du site :
+       node outils/maj-tarifs.js
+   Ce script recopie les prix là où ils sont écrits en dur (cartes
+   des pages Iron Gym / Chrifa / Mejdoub, données Google, phrases
+   « dès … MAD »). La page d'accueil lit ce fichier directement.
 
    prix        = montant total en MAD pour la durée indiquée
    mois        = nombre de mois couverts (sert au calcul /mois)

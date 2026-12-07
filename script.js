@@ -1,6 +1,3 @@
-// ===== PRELOADER =====
-// Géré dans animations.js (compteur + ouverture du rideau).
-
 // ===== MOBILE MENU =====
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
@@ -178,10 +175,6 @@ if (window.FG_HERO_READY || !document.querySelector('.preloader')) {
     document.addEventListener('fg:hero-ready', observeCounters, { once: true });
 }
 
-// ===== SCROLL REVEAL ANIMATION =====
-// Géré dans animations.js via la classe .reveal (les styles inline
-// utilisés ici écrasaient les animations CSS).
-
 // ===== SMOOTH SCROLL =====
 // Délégation : fonctionne aussi pour les liens créés dynamiquement
 // (cartes de tarifs), et on ne bloque que les vraies ancres.
@@ -280,9 +273,6 @@ document.addEventListener('mousemove', (e) => {
     card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
 }, { passive: true });
 
-// ===== PARALLAX EFFECT ON HERO =====
-// Fusionné dans handleScroll() plus haut.
-
 // ===== TILT EFFECT ON CARDS =====
 const tiltCards = document.querySelectorAll('.salle-card');
 
@@ -303,12 +293,6 @@ tiltCards.forEach(card => {
         card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
     });
 });
-
-// ===== TYPING EFFECT FOR HERO (Optional) =====
-const heroTitle = document.querySelector('.hero-title');
-if (heroTitle) {
-    heroTitle.classList.add('visible');
-}
 
 // ===== SÉLECTEUR DE TARIFS PAR SALLE =====
 // Les données viennent de tarifs.js — ce fichier ne fait que l'affichage.

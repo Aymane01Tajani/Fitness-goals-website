@@ -1,0 +1,80 @@
+/* ============================================================
+   Styles communs aux pages des salles (Iron Gym, FG Performance
+   Chrifa et Mejdoub). Chargé avant le <style> propre à chaque page :
+   les couleurs et la mise en page restent définies page par page.
+   ============================================================ */
+
+/* Transition fluide depuis/vers les autres pages du site */
+@view-transition { navigation: auto; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+/* overflow-x: clip : un décor qui dépasse (halo, lueur) ne doit jamais
+   élargir la page sur mobile, sinon le téléphone dézoome tout. */
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+    font-family: var(--font-body);
+    background: var(--black-deep);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* ===== Bouton WhatsApp flottant ===== */
+.whatsapp-float {
+    position: fixed;
+    right: 1.75rem;
+    bottom: 1.75rem;
+    z-index: 950;
+    display: flex;
+    align-items: center;
+    height: 60px;
+    width: 60px;
+    padding-left: 18px;
+    border-radius: 50px;
+    /* Vert officiel WhatsApp : la reconnaissance immediate prime sur la charte */
+    background: #25D366;
+    color: #FFFFFF;
+    overflow: hidden;
+    white-space: nowrap;
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
+    animation: wa-pulse 2.8s ease-out infinite;
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+.whatsapp-float i { font-size: 1.65rem; min-width: 24px; text-align: center; }
+.whatsapp-float span {
+    margin-left: 0.9rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+    width: 235px;
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(37, 211, 102, 0.5);
+    animation: none;
+}
+.whatsapp-float:hover span,
+.whatsapp-float:focus-visible span { opacity: 1; }
+@keyframes wa-pulse {
+    0% { box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35), 0 0 0 18px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+@media (max-width: 768px) {
+    .whatsapp-float { right: 1rem; bottom: 1rem; height: 56px; width: 56px; padding-left: 16px; }
+    /* Sur mobile il n'y a pas de survol : le libelle reste masque */
+    .whatsapp-float:hover { width: 56px; }
+    .whatsapp-float:hover span { opacity: 0; }
+}
+/* Lien vers les mentions légales (pied de page) */
+.footer-legal { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.25); white-space: nowrap; }
+.footer-legal:hover { color: var(--white); }
+@media (max-width: 768px) { .footer-sep { display: none; } .footer-legal { display: block; margin-top: 0.4rem; } }
