@@ -179,6 +179,9 @@ if (window.FG_HERO_READY || !document.querySelector('.preloader')) {
 // Délégation : fonctionne aussi pour les liens créés dynamiquement
 // (cartes de tarifs), et on ne bloque que les vraies ancres.
 document.addEventListener('click', (e) => {
+    // Un autre script a déjà géré ce clic (ex. « Nos Salles » dans le
+    // menu mobile, qui ouvre la liste au lieu de défiler)
+    if (e.defaultPrevented) return;
     const anchor = e.target.closest('a');
     if (!anchor) return;
 

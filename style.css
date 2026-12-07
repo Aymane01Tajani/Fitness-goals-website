@@ -184,10 +184,28 @@ img {
 }
 
 .navbar.scrolled {
-    background: rgba(3, 3, 3, 0.95);
-    backdrop-filter: blur(20px);
     padding: 0.5rem 0;
     border-bottom: 1px solid var(--glass-border);
+}
+
+/* Fond flouté de la barre une fois la page défilée. Il est posé sur un
+   pseudo-élément et non sur .navbar : un backdrop-filter sur .navbar
+   enfermerait le menu mobile (position: fixed) dans la barre de 70 px,
+   et le menu s'ouvrait alors invisible dès qu'on avait défilé. */
+.navbar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(3, 3, 3, 0.95);
+    backdrop-filter: blur(20px);
+    opacity: 0;
+    transition: opacity var(--transition-medium);
+    pointer-events: none;
+}
+
+.navbar.scrolled::before {
+    opacity: 1;
 }
 
 .nav-container {
@@ -2875,6 +2893,11 @@ html.js-anim .galerie-item.settled[data-forme="large"] img {
         transition: right 0.3s ease;
         padding: 2rem;
         z-index: 999;
+        /* Petits écrans + liste des salles ouverte : on peut défiler
+           dans le menu, sans couper le haut */
+        justify-content: safe center;
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
     
     .nav-menu.active {
@@ -2911,7 +2934,7 @@ html.js-anim .galerie-item.settled[data-forme="large"] img {
         max-width: 300px;
         background: rgba(20, 20, 20, 0.95);
         border-radius: 15px;
-        margin-top: 1rem;
+        margin-top: 0;
         opacity: 0;
         visibility: hidden;
         max-height: 0;
@@ -2928,7 +2951,14 @@ html.js-anim .galerie-item.settled[data-forme="large"] img {
         opacity: 1;
         visibility: visible;
         max-height: 300px;
+        margin-top: 1rem;
         padding: 0.75rem 0;
+    }
+
+    /* Au doigt, le :hover reste collé après un tap : sans ceci, l'effet
+       de survol de l'ordinateur décalait la liste de 50 % vers la gauche */
+    .nav-dropdown:hover .dropdown-menu {
+        transform: none;
     }
     
     .dropdown-menu a {
