@@ -1711,7 +1711,7 @@ section {
 
 /* ===== GALERIE SECTION ===== */
 /* Grille filtrable par zone. Sur grand écran, la disposition de chaque
-   onglet est dessinée avec grid-template-areas (un nom = une photo,
+   onglet (Musculation, Combat, Cardio) est dessinée avec grid-template-areas (un nom = une photo,
    voir les classes g-xx dans index.html). Sur mobile, la grille passe
    en 2 colonnes et chaque photo prend la place indiquée par data-forme. */
 .galerie {
@@ -1789,15 +1789,6 @@ section {
     display: grid;
     gap: 1rem;
     grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(7, 230px);
-    grid-template-areas:
-        "zf zf vl gr"
-        "zf zf vl ri"
-        "wh wh sf sf"
-        "pm pm pr st"
-        "pm pm pr st"
-        "mv sa mf mf"
-        "mv sa mg rd";
 }
 
 .galerie-grid[data-filtre="musculation"] {

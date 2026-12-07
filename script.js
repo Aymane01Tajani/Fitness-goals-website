@@ -616,8 +616,10 @@ if (galerieGrid && galerieTabs) {
         || !document.documentElement.classList.contains('js-anim');
     const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
     const DUREE_RIDEAU = 1600; // doit couvrir les transitions de style.css
-    let filtreActif = 'tout';
+    let filtreActif = galerieTabs.querySelector('.galerie-tab.active')?.dataset.filtre || 'musculation';
     let enCours = false;
+    galerieGrid.dataset.filtre = filtreActif;
+    tuiles.forEach(t => t.classList.toggle('is-hidden', t.dataset.zone !== filtreActif));
 
     function placerGaleriePill() {
         const actif = galerieTabs.querySelector('.galerie-tab.active');
@@ -678,7 +680,7 @@ if (galerieGrid && galerieTabs) {
         tuiles.forEach(t => observateurGalerie.observe(t));
     }
 
-    const appartient = (tuile, filtre) => filtre === 'tout' || tuile.dataset.zone === filtre;
+    const appartient = (tuile, filtre) => tuile.dataset.zone === filtre;
 
     function filtrer(filtre) {
         if (filtre === filtreActif || enCours) return;
