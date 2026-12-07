@@ -1,0 +1,7 @@
+# Fichiers du dépôt à ne jamais mettre en ligne
+.git
+.gitignore
+wrangler.jsonc
+.wrangler
+node_modules
+*.md

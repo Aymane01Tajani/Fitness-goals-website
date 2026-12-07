@@ -1,0 +1,14 @@
+// Configuration Cloudflare (Workers, site statique).
+// Cloudflare la lit à chaque déploiement (« npx wrangler deploy »).
+{
+  "name": "fitness-goals-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Le site est à la racine du dépôt
+    "directory": ".",
+    // Une adresse inconnue affiche notre page 404.html (sinon : page blanche)
+    "not_found_handling": "404-page",
+    // /iron-gym.html redirige vers /iron-gym, l'adresse officielle (canonical)
+    "html_handling": "auto-trailing-slash"
+  }
+}
