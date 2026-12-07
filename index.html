@@ -671,6 +671,7 @@
                     <div class="salle-glow green"></div>
                 </div>
             </div>
+            <div class="carrousel-dots" aria-hidden="true"></div>
         </div>
     </section>
 
@@ -683,55 +684,76 @@
                 <p class="section-subtitle">Des programmes adaptés à tous les niveaux</p>
             </div>
             <div class="activites-grid">
-                <div class="activite-card">
-                    <div class="activite-icon">
-                        <i class="fas fa-dumbbell"></i>
+                <a href="#galerie" class="activite-card a-muscu" data-galerie="musculation">
+                    <img src="Assets/images/fitness_goals/galerie/musculation/machines-violettes.webp"
+                         alt="Machines de musculation violettes sous les lignes LED chez Fitness Goals" width="382" height="510" loading="lazy" decoding="async">
+                    <div class="activite-body">
+                        <span class="activite-num">01</span>
+                        <h3>Musculation</h3>
+                        <p>Équipements haut de gamme, machines guidées et poids libres pour sculpter votre corps.</p>
+                        <span class="activite-voir">Voir en photos <i class="fas fa-arrow-right"></i></span>
                     </div>
-                    <h3>Musculation</h3>
-                    <p>Équipements haut de gamme, machines guidées et poids libres pour sculpter votre corps.</p>
-                    <div class="activite-hover"></div>
-                </div>
-                <div class="activite-card">
-                    <div class="activite-icon">
-                        <i class="fas fa-heartbeat"></i>
+                </a>
+                <a href="#galerie" class="activite-card a-cardio" data-galerie="cardio">
+                    <img src="Assets/images/fitness_goals/galerie/cardio/velos-led.jpg"
+                         srcset="Assets/images/fitness_goals/galerie/cardio/velos-led-600.jpg 450w, Assets/images/fitness_goals/galerie/cardio/velos-led.jpg 1200w"
+                         sizes="(max-width: 768px) 82vw, (max-width: 1024px) 46vw, 320px"
+                         alt="Espace cardio avec vélos et éclairage LED" width="1200" height="1600" loading="lazy" decoding="async">
+                    <div class="activite-body">
+                        <span class="activite-num">02</span>
+                        <h3>Cardio</h3>
+                        <p>Tapis de course, vélos, rameurs et elliptiques dernière génération.</p>
+                        <span class="activite-voir">Voir en photos <i class="fas fa-arrow-right"></i></span>
                     </div>
-                    <h3>Cardio</h3>
-                    <p>Tapis de course, vélos, rameurs et elliptiques dernière génération.</p>
-                    <div class="activite-hover"></div>
-                </div>
-                <div class="activite-card">
-                    <div class="activite-icon">
-                        <i class="fas fa-hand-rock"></i>
+                </a>
+                <a href="#galerie" class="activite-card a-kick" data-galerie="combat">
+                    <img src="Assets/images/fitness_goals/galerie/combat/sacs-de-frappe.jpg"
+                         srcset="Assets/images/fitness_goals/galerie/combat/sacs-de-frappe-600.jpg 600w, Assets/images/fitness_goals/galerie/combat/sacs-de-frappe.jpg 1600w"
+                         sizes="(max-width: 768px) 82vw, (max-width: 1024px) 46vw, 320px"
+                         alt="Sacs de frappe de la zone kickboxing" width="1600" height="1067" loading="lazy" decoding="async">
+                    <div class="activite-body">
+                        <span class="activite-num">03</span>
+                        <h3>Kickboxing</h3>
+                        <p>Cours collectifs et individuels pour apprendre les techniques de combat.</p>
+                        <span class="activite-voir">Voir en photos <i class="fas fa-arrow-right"></i></span>
                     </div>
-                    <h3>Kickboxing</h3>
-                    <p>Cours collectifs et individuels pour apprendre les techniques de combat.</p>
-                    <div class="activite-hover"></div>
-                </div>
-                <div class="activite-card">
-                    <div class="activite-icon">
-                        <i class="fas fa-running"></i>
+                </a>
+                <a href="#galerie" class="activite-card a-func" data-galerie="combat">
+                    <img src="Assets/images/fitness_goals/galerie/combat/zone-functional.jpg"
+                         srcset="Assets/images/fitness_goals/galerie/combat/zone-functional-600.jpg 600w, Assets/images/fitness_goals/galerie/combat/zone-functional.jpg 1600w"
+                         sizes="(max-width: 768px) 82vw, (max-width: 1024px) 46vw, 320px"
+                         alt="Zone de functional training sur gazon" width="1600" height="1067" loading="lazy" decoding="async">
+                    <div class="activite-body">
+                        <span class="activite-num">04</span>
+                        <h3>Functional Training</h3>
+                        <p>Entraînements fonctionnels pour améliorer force, endurance et mobilité.</p>
+                        <span class="activite-voir">Voir en photos <i class="fas fa-arrow-right"></i></span>
                     </div>
-                    <h3>Functional Training</h3>
-                    <p>Entraînements fonctionnels pour améliorer force, endurance et mobilité.</p>
-                    <div class="activite-hover"></div>
-                </div>
-                <div class="activite-card">
-                    <div class="activite-icon">
-                        <i class="fas fa-weight-hanging"></i>
+                </a>
+                <a href="#galerie" class="activite-card a-free" data-galerie="musculation">
+                    <img src="Assets/images/fitness_goals/galerie/musculation/plateau-machines.jpg"
+                         srcset="Assets/images/fitness_goals/galerie/musculation/plateau-machines-600.jpg 600w, Assets/images/fitness_goals/galerie/musculation/plateau-machines.jpg 1600w"
+                         sizes="(max-width: 768px) 82vw, (max-width: 1024px) 46vw, 640px"
+                         alt="Plateau de musculation : poids libres, bancs et machines chez Fitness Goals" width="1600" height="1067" loading="lazy" decoding="async">
+                    <div class="activite-body">
+                        <span class="activite-num">05</span>
+                        <h3>Free Weights</h3>
+                        <p>Zone dédiée aux poids libres : haltères, barres olympiques, kettlebells.</p>
+                        <span class="activite-voir">Voir en photos <i class="fas fa-arrow-right"></i></span>
                     </div>
-                    <h3>Free Weights</h3>
-                    <p>Zone dédiée aux poids libres : haltères, barres olympiques, kettlebells.</p>
-                    <div class="activite-hover"></div>
-                </div>
-                <div class="activite-card">
-                    <div class="activite-icon">
-                        <i class="fas fa-user-friends"></i>
+                </a>
+                <a href="#coachs" class="activite-card a-coach">
+                    <img src="Assets/images/fitness_goals/coach/seance-coaching.jpg"
+                         alt="Un coach Fitness Goals corrige le mouvement d'un adhérent pendant un exercice aux haltères" width="1211" height="1299" loading="lazy" decoding="async">
+                    <div class="activite-body">
+                        <span class="activite-num">06</span>
+                        <h3>Coaching Personnel</h3>
+                        <p>Coachs certifiés pour un accompagnement personnalisé vers vos objectifs.</p>
+                        <span class="activite-voir">Rencontrer nos coachs <i class="fas fa-arrow-right"></i></span>
                     </div>
-                    <h3>Coaching Personnel</h3>
-                    <p>Coachs certifiés pour un accompagnement personnalisé vers vos objectifs.</p>
-                    <div class="activite-hover"></div>
-                </div>
+                </a>
             </div>
+            <div class="carrousel-dots" aria-hidden="true"></div>
         </div>
     </section>
 
@@ -957,10 +979,10 @@
 
             <div class="galerie-tabs" id="galerieTabs" role="tablist" aria-label="Filtrer la galerie par zone">
                 <span class="galerie-tabs-pill" aria-hidden="true"></span>
-                <button type="button" class="galerie-tab active" role="tab" aria-selected="true" data-filtre="tout">Tout <sup>12</sup></button>
-                <button type="button" class="galerie-tab" role="tab" aria-selected="false" data-filtre="musculation">Musculation <sup>5</sup></button>
+                <button type="button" class="galerie-tab active" role="tab" aria-selected="true" data-filtre="tout">Tout <sup>14</sup></button>
+                <button type="button" class="galerie-tab" role="tab" aria-selected="false" data-filtre="musculation">Musculation <sup>8</sup></button>
                 <button type="button" class="galerie-tab" role="tab" aria-selected="false" data-filtre="combat">Combat &amp; Functional <sup>4</sup></button>
-                <button type="button" class="galerie-tab" role="tab" aria-selected="false" data-filtre="cardio">Cardio <sup>3</sup></button>
+                <button type="button" class="galerie-tab" role="tab" aria-selected="false" data-filtre="cardio">Cardio <sup>2</sup></button>
             </div>
 
             <div class="galerie-grid" id="galerieGrid" data-filtre="tout">
@@ -1027,13 +1049,13 @@
                         <figcaption><span class="galerie-zone"><i class="fas fa-dumbbell"></i>Musculation</span><span class="galerie-titre">Plateau musculation</span></figcaption>
                     </div>
                 </figure>
-                <figure class="galerie-item g-pr" data-zone="cardio" data-forme="tall">
+                <figure class="galerie-item g-pr" data-zone="musculation" data-forme="tall">
                     <div class="galerie-inner">
-                        <img src="Assets/images/fitness_goals/galerie/cardio/poulie-rose-600.jpg"
-                             srcset="Assets/images/fitness_goals/galerie/cardio/poulie-rose-600.jpg 450w, Assets/images/fitness_goals/galerie/cardio/poulie-rose.jpg 1200w"
+                        <img src="Assets/images/fitness_goals/galerie/musculation/poulie-rose-600.jpg"
+                             srcset="Assets/images/fitness_goals/galerie/musculation/poulie-rose-600.jpg 450w, Assets/images/fitness_goals/galerie/musculation/poulie-rose.jpg 1200w"
                              sizes="(max-width: 900px) 50vw, 300px" width="450" height="600" loading="lazy"
                              alt="Station multi-poulies rose sous les lignes LED">
-                        <figcaption><span class="galerie-zone"><i class="fas fa-heart-pulse"></i>Cardio</span><span class="galerie-titre">Station multi-poulies</span></figcaption>
+                        <figcaption><span class="galerie-zone"><i class="fas fa-dumbbell"></i>Musculation</span><span class="galerie-titre">Station multi-poulies</span></figcaption>
                     </div>
                 </figure>
                 <figure class="galerie-item g-st" data-zone="cardio" data-forme="tall">
@@ -1070,6 +1092,22 @@
                              sizes="(max-width: 900px) 50vw, 300px" width="600" height="400" loading="lazy"
                              alt="Rack à disques et machines guidées">
                         <figcaption><span class="galerie-zone"><i class="fas fa-dumbbell"></i>Musculation</span><span class="galerie-titre">Rack à disques</span></figcaption>
+                    </div>
+                </figure>
+                <figure class="galerie-item g-mv" data-zone="musculation" data-forme="tall">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/musculation/machines-violettes.webp"
+                             width="382" height="510" loading="lazy"
+                             alt="Rangée de machines de musculation violettes sous les lignes LED, fresque Fitness Goals">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-dumbbell"></i>Musculation</span><span class="galerie-titre">Machines violettes</span></figcaption>
+                    </div>
+                </figure>
+                <figure class="galerie-item g-sa" data-zone="musculation" data-forme="tall">
+                    <div class="galerie-inner">
+                        <img src="Assets/images/fitness_goals/galerie/musculation/sport-is-art.webp"
+                             width="382" height="510" loading="lazy"
+                             alt="Arches lumineuses et miroirs sous le néon « Sport is Art »">
+                        <figcaption><span class="galerie-zone"><i class="fas fa-dumbbell"></i>Musculation</span><span class="galerie-titre">Sport is Art</span></figcaption>
                     </div>
                 </figure>
             </div>

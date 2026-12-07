@@ -870,79 +870,247 @@ section {
 }
 
 /* ===== ACTIVITÉS SECTION ===== */
+/* Grille « bento » de vraies photos de la salle. Ordinateur : 4 colonnes,
+   Musculation en grand. Tablette : 2 colonnes. Mobile : carrousel à faire
+   glisser (une carte et le début de la suivante visibles). */
 .activites {
     background: var(--black-soft);
 }
 
 .activites-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 270px;
+    gap: 1.25rem;
 }
+
+.a-muscu { grid-column: span 2; grid-row: span 2; }
+.a-cardio { grid-row: span 2; }
+.a-free,
+.a-coach { grid-column: span 2; }
 
 .activite-card {
     position: relative;
-    padding: 2.5rem 2rem;
+    display: block;
+    overflow: hidden;
+    isolation: isolate;
     background: var(--black-card);
     border: 1px solid var(--glass-border);
     border-radius: 20px;
-    text-align: center;
-    overflow: hidden;
-    transition: all var(--transition-medium);
+    color: var(--white);
+    transition: border-color var(--transition-medium), box-shadow var(--transition-medium);
 }
 
-.activite-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--cyan-neon);
-    box-shadow: var(--shadow-cyan);
+.activite-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.82) saturate(0.95);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter var(--transition-slow);
 }
 
-.activite-icon {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 50%;
-    font-size: 2rem;
+/* Voile sombre pour la lisibilité du texte */
+.activite-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top,
+        rgba(3, 3, 3, 0.96) 0%,
+        rgba(3, 3, 3, 0.7) 38%,
+        rgba(3, 3, 3, 0.1) 72%,
+        rgba(3, 3, 3, 0) 100%);
+}
+
+/* Halo cyan qui suit la souris (variables posées par script.js) */
+.activite-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(0, 229, 255, 0.14) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition-medium);
+    pointer-events: none;
+}
+
+.activite-body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 1.5rem 1.6rem 1.4rem;
+}
+
+.activite-num {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
     color: var(--cyan-neon);
-    transition: all var(--transition-medium);
-}
-
-.activite-card:hover .activite-icon {
-    background: var(--gradient-cyan);
-    color: var(--black-deep);
-    transform: scale(1.1);
-    box-shadow: var(--shadow-cyan);
 }
 
 .activite-card h3 {
     font-family: var(--font-display);
     font-size: 1.3rem;
     font-weight: 700;
-    margin-bottom: 1rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.a-muscu h3 {
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
 }
 
 .activite-card p {
-    color: var(--white-muted);
+    max-width: 36ch;
+    color: var(--white-soft);
     font-size: 0.95rem;
-    line-height: 1.6;
+    line-height: 1.5;
+    opacity: 0.85;
 }
 
-.activite-hover {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(0, 229, 255, 0.1) 0%, transparent 70%);
-    opacity: 0;
-    transition: opacity var(--transition-medium);
-    pointer-events: none;
+.activite-voir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cyan-neon);
 }
 
-.activite-card:hover .activite-hover {
-    opacity: 1;
+.activite-voir i {
+    font-size: 0.75rem;
+    transition: transform var(--transition-medium);
+}
+
+/* Coaching : photo d'une vraie séance, cadrée sur les visages
+   (la carte est large et basse sur ordinateur) */
+.a-coach {
+    border-color: rgba(0, 229, 255, 0.25);
+}
+
+.a-coach img {
+    object-position: center 16%;
+}
+
+@media (hover: hover) {
+    .activite-card:hover {
+        border-color: rgba(0, 229, 255, 0.6);
+        box-shadow: var(--shadow-cyan);
+    }
+
+    .activite-card:hover img {
+        transform: scale(1.06);
+        filter: brightness(0.95) saturate(1.05);
+    }
+
+    .activite-card:hover::before {
+        opacity: 1;
+    }
+
+    .activite-card:hover .activite-voir i {
+        transform: translateX(5px);
+    }
+}
+
+.activite-card:focus-visible {
+    outline: 2px solid var(--cyan-neon);
+    outline-offset: 3px;
+}
+
+/* Points des carrousels mobiles Salles et Activités (créés par script.js) */
+.carrousel-dots {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .activites-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 260px;
+    }
+
+    .a-muscu { grid-column: span 2; grid-row: span 1; }
+    .a-cardio { grid-row: span 1; }
+    .a-free { grid-column: span 1; }
+}
+
+@media (max-width: 768px) {
+    .activites-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 82%;
+        grid-auto-rows: auto;
+        gap: 0.9rem;
+        margin: 0 -1rem;
+        padding: 0.25rem 1rem 0.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 1rem;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .activites-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .activite-card,
+    .a-muscu,
+    .a-cardio,
+    .a-free,
+    .a-coach {
+        grid-column: auto;
+        grid-row: auto;
+        height: 430px;
+        scroll-snap-align: start;
+    }
+
+    .a-muscu h3 {
+        font-size: 1.6rem;
+    }
+
+    .activite-body {
+        padding: 1.3rem 1.3rem 1.2rem;
+    }
+
+    .carrousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1.1rem;
+    }
+
+    .carrousel-dots span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--gray-light);
+        transition: width var(--transition-medium), background var(--transition-medium), border-radius var(--transition-medium);
+    }
+
+    .carrousel-dots span.active {
+        width: 22px;
+        border-radius: 4px;
+        background: var(--cyan-neon);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .activite-card img,
+    .activite-voir i {
+        transition: none;
+    }
 }
 
 /* ===== COACHS SECTION ===== */
@@ -1621,21 +1789,24 @@ section {
     display: grid;
     gap: 1rem;
     grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(6, 230px);
+    grid-template-rows: repeat(7, 230px);
     grid-template-areas:
         "zf zf vl gr"
         "zf zf vl ri"
         "wh wh sf sf"
         "pm pm pr st"
         "pm pm pr st"
-        "mf mf mg rd";
+        "mv sa mf mf"
+        "mv sa mg rd";
 }
 
 .galerie-grid[data-filtre="musculation"] {
-    grid-template-rows: repeat(2, 230px);
+    grid-template-rows: repeat(4, 230px);
     grid-template-areas:
-        "pm pm wh mf"
-        "pm pm mg rd";
+        "pm pm pr mv"
+        "pm pm pr mv"
+        "wh wh sa mg"
+        "mf mf sa rd";
 }
 
 .galerie-grid[data-filtre="combat"] {
@@ -1646,10 +1817,11 @@ section {
 }
 
 .galerie-grid[data-filtre="cardio"] {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 400px));
+    justify-content: center;
     grid-template-areas:
-        "vl pr st"
-        "vl pr st";
+        "vl st"
+        "vl st";
     grid-template-rows: repeat(2, 260px);
 }
 
@@ -1665,6 +1837,8 @@ section {
 .g-mf { grid-area: mf; }
 .g-mg { grid-area: mg; }
 .g-rd { grid-area: rd; }
+.g-mv { grid-area: mv; }
+.g-sa { grid-area: sa; }
 
 .galerie-item.is-hidden {
     display: none;
@@ -1879,9 +2053,8 @@ html.js-anim .galerie-item.settled[data-forme="large"] img {
     .galerie-item[data-forme="wide"]  { grid-column: span 2; }
     .galerie-item[data-forme="tall"]  { grid-row: span 2; }
 
-    /* Cardio : 3 photos verticales, la première en grand */
-    .galerie-grid[data-filtre="cardio"] .g-vl {
-        grid-column: span 2;
+    /* Cardio : 2 photos verticales côte à côte */
+    .galerie-grid[data-filtre="cardio"] .galerie-item {
         grid-row: span 3;
     }
 
@@ -2799,10 +2972,6 @@ html.js-anim .galerie-item.settled[data-forme="large"] img {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .activites-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .coachs-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -2847,14 +3016,87 @@ html.js-anim .galerie-item.settled[data-forme="large"] img {
         font-size: 1.8rem;
     }
     
+    /* Salles : carrousel à faire glisser, comme les activités */
     .salles-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .activites-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 82%;
+        gap: 0.9rem;
+        margin: 0 -1rem;
+        padding: 0.25rem 1rem 0.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 1rem;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
     }
 
+    .salles-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .salle-card {
+        display: flex;
+        flex-direction: column;
+        scroll-snap-align: start;
+    }
+
+    .salle-image {
+        height: 140px;
+    }
+
+    .salle-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 1rem 1.3rem 1.3rem;
+    }
+
+    /* Le badge se pose en bas de l'image pour gagner une ligne */
+    .salle-badge {
+        position: absolute;
+        top: -2.4rem;
+        left: 1.3rem;
+        margin: 0;
+    }
+
+    .salle-name {
+        font-size: 1.25rem;
+    }
+
+    .salle-type {
+        margin-bottom: 0.8rem;
+    }
+
+    /* Points forts sur 2 colonnes au lieu de 4 lignes */
+    .salle-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem 0.75rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .salle-features li {
+        align-items: flex-start;
+        gap: 0.45rem;
+        padding: 0;
+        border-bottom: none;
+        font-size: 0.85rem;
+        line-height: 1.3;
+    }
+
+    .salle-features i {
+        width: 16px;
+        margin-top: 0.15em;
+        flex-shrink: 0;
+    }
+
+    /* Le bouton reste en bas de la carte, quelle que soit la longueur du nom */
+    .salle-cta {
+        margin-top: auto;
+        align-self: flex-start;
+    }
+    
     .coachs-grid {
         grid-template-columns: 1fr;
         max-width: 360px;

@@ -469,6 +469,39 @@ if (tarifsSection && tarifTabs && tarifsGrid && typeof TARIFS !== 'undefined') {
     tarifObserver.observe(tarifsGrid);
 }
 
+// ===== ACTIVITÉS =====
+// Une carte « Voir en photos » ouvre la galerie sur la bonne zone.
+const activitesGrid = document.querySelector('.activites-grid');
+
+if (activitesGrid) {
+    activitesGrid.addEventListener('click', (e) => {
+        const carte = e.target.closest('[data-galerie]');
+        if (!carte) return;
+        const onglet = document.querySelector(`#galerieTabs .galerie-tab[data-filtre="${carte.dataset.galerie}"]`);
+        if (onglet && !onglet.classList.contains('active')) onglet.click();
+    });
+}
+
+// ===== CARROUSELS MOBILES (Salles, Activités) =====
+// Les points sous chaque carrousel suivent la carte affichée.
+// Sur ordinateur les points sont masqués en CSS : ce code ne gêne pas.
+document.querySelectorAll('.carrousel-dots').forEach(points => {
+    const grille = points.previousElementSibling;
+    if (!grille) return;
+    const cartes = Array.from(grille.children);
+    cartes.forEach(() => points.appendChild(document.createElement('span')));
+    const marques = Array.from(points.children);
+    marques[0]?.classList.add('active');
+    const suivi = new IntersectionObserver((entrees) => {
+        entrees.forEach(entree => {
+            if (!entree.isIntersecting) return;
+            const i = cartes.indexOf(entree.target);
+            marques.forEach((m, j) => m.classList.toggle('active', j === i));
+        });
+    }, { root: grille, threshold: 0.6 });
+    cartes.forEach(c => suivi.observe(c));
+});
+
 // ===== SÉLECTEUR DE LOCALISATION PAR SALLE =====
 // Les adresses et cartes viennent de localisations.js — ici, uniquement l'affichage.
 const locSection = document.getElementById('localisation');

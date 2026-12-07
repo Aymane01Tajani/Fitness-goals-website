@@ -448,14 +448,6 @@ html.cursor-on select {
     z-index: 3;
 }
 
-/* Sur les activités, on réutilise le voile existant */
-.activite-hover {
-    background: radial-gradient(
-        300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(0, 229, 255, 0.16) 0%,
-        transparent 70%);
-}
-
 
 /* ===== 10. RÉVÉLATIONS AU SCROLL ===== */
 .reveal {
