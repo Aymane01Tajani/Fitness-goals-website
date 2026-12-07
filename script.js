@@ -301,6 +301,7 @@ const tarifTabs = document.getElementById('tarifTabs');
 const tarifsGrid = document.getElementById('tarifsGrid');
 const tarifNote = document.getElementById('tarifNote');
 const tarifPageLink = document.getElementById('tarifPageLink');
+const tarifDots = document.getElementById('tarifDots');
 
 if (tarifsSection && tarifTabs && tarifsGrid && typeof TARIFS !== 'undefined') {
     const pill = tarifTabs.querySelector('.tarif-tabs-pill');
@@ -410,6 +411,17 @@ if (tarifsSection && tarifTabs && tarifsGrid && typeof TARIFS !== 'undefined') {
                 tarifPageLink.style.display = '';
             }
         }
+
+        // Mobile (carrousel) : points à jour et ouverture sur la formule
+        // « Le + populaire ». Sur ordinateur la grille ne défile pas : rien ne bouge.
+        if (tarifDots) brancherCarrousel(tarifDots);
+        const vedette = tarifsGrid.querySelector('.tarif-card.featured');
+        tarifsGrid.scrollLeft = 0;
+        if (vedette && tarifsGrid.scrollWidth > tarifsGrid.clientWidth) {
+            const marge = parseFloat(getComputedStyle(tarifsGrid).scrollPaddingLeft) || 0;
+            tarifsGrid.scrollLeft = vedette.getBoundingClientRect().left
+                - tarifsGrid.getBoundingClientRect().left - marge;
+        }
     }
 
     // --- Lancement des animations d'entrée ---
@@ -482,25 +494,30 @@ if (activitesGrid) {
     });
 }
 
-// ===== CARROUSELS MOBILES (Salles, Activités) =====
+// ===== CARROUSELS MOBILES (Salles, Activités, Tarifs) =====
 // Les points sous chaque carrousel suivent la carte affichée.
 // Sur ordinateur les points sont masqués en CSS : ce code ne gêne pas.
-document.querySelectorAll('.carrousel-dots').forEach(points => {
+// À rappeler quand les cartes changent (tarifs : une grille par salle).
+function brancherCarrousel(points) {
     const grille = points.previousElementSibling;
     if (!grille) return;
+    points._suivi?.disconnect();
+    points.innerHTML = '';
     const cartes = Array.from(grille.children);
     cartes.forEach(() => points.appendChild(document.createElement('span')));
     const marques = Array.from(points.children);
     marques[0]?.classList.add('active');
-    const suivi = new IntersectionObserver((entrees) => {
+    points._suivi = new IntersectionObserver((entrees) => {
         entrees.forEach(entree => {
             if (!entree.isIntersecting) return;
             const i = cartes.indexOf(entree.target);
             marques.forEach((m, j) => m.classList.toggle('active', j === i));
         });
     }, { root: grille, threshold: 0.6 });
-    cartes.forEach(c => suivi.observe(c));
-});
+    cartes.forEach(c => points._suivi.observe(c));
+}
+
+document.querySelectorAll('.carrousel-dots').forEach(brancherCarrousel);
 
 // ===== SÉLECTEUR DE LOCALISATION PAR SALLE =====
 // Les adresses et cartes viennent de localisations.js — ici, uniquement l'affichage.

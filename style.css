@@ -3227,9 +3227,94 @@ html.js-anim .galerie-item.settled[data-forme="large"] img {
         margin-bottom: 0;
     }
 
+    /* Tarifs : les 4 salles visibles d'un coup (2 × 2) */
+    .tarif-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        overflow: visible;
+        border-radius: 22px;
+    }
+
+    .tarif-tab {
+        min-height: 44px;
+        padding: 0.6rem 0.5rem;
+        border-radius: 16px;
+        white-space: normal;
+        line-height: 1.2;
+        font-size: 0.85rem;
+    }
+
+    .tarif-tabs-pill {
+        border-radius: 16px;
+    }
+
+    .tarif-note {
+        margin-bottom: 1.25rem;
+        font-size: 0.92rem;
+    }
+
+    /* Tarifs : cartes en carrousel, toutes de la même hauteur */
     .tarifs-grid {
-        grid-template-columns: 1fr;
-        max-width: 400px;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 84%;
+        align-items: stretch;
+        gap: 0.9rem;
+        max-width: none;
+        margin: 0 -1rem;
+        padding: 1rem 1rem 0.5rem; /* le badge « populaire » dépasse en haut */
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 1rem;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .tarifs-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tarif-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.9rem 1.4rem 1.6rem;
+        scroll-snap-align: start;
+    }
+
+    .tarif-header {
+        margin-bottom: 1.2rem;
+    }
+
+    .tarif-name {
+        font-size: 1.25rem;
+    }
+
+    .tarif-price .price {
+        font-size: 2.8rem;
+    }
+
+    .tarif-features {
+        flex: 1;
+        margin-bottom: 1.4rem;
+    }
+
+    .tarif-features li {
+        padding: 0.55rem 0;
+        font-size: 0.9rem;
+    }
+
+    .tarif-cta {
+        align-self: center;
+        padding: 0.85rem 2.2rem;
+    }
+
+    .tarif-link {
+        margin-top: 1rem;
+    }
+
+    /* Le halo sous la carte populaire serait coupé net par le carrousel */
+    .tarif-glow {
+        display: none;
     }
 
     .footer-content {
