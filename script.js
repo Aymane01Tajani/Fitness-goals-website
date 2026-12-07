@@ -83,9 +83,14 @@ function handleScroll() {
         navbar.classList.toggle('scrolled', scrollY > 50);
     }
 
+    // La section active est celle qui traverse une ligne placée à 40 % de
+    // la hauteur de l'écran : le lien change dès que la section occupe
+    // l'écran, pas seulement quand son titre touche le haut (sinon
+    // « Pourquoi nous », très longue, restait allumée sur la Galerie).
+    const ligne = scrollY + window.innerHeight * 0.4;
     sectionLinks.forEach(({ section, link }) => {
-        const top = section.offsetTop - 100;
-        const actif = scrollY > top && scrollY <= top + section.offsetHeight;
+        const top = section.offsetTop;
+        const actif = ligne >= top && ligne < top + section.offsetHeight;
         link.classList.toggle('active', actif);
     });
 
@@ -233,6 +238,8 @@ contactForm.addEventListener('submit', async (e) => {
                 'Téléphone': formData.phone,
                 'Salle': formData.salle,
                 'Message': formData.message,
+                // Trace du consentement (case obligatoire du formulaire, loi 09-08)
+                'Consentement': 'Oui, case cochée sur le site',
                 _subject: `Nouveau message du site — ${formData.name} (${formData.salle})`,
                 _replyto: formData.email,
                 _template: 'table'

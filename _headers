@@ -1,0 +1,15 @@
+# En-têtes HTTP appliqués par Cloudflare (Pages ou Workers) à la mise en ligne.
+# Ce fichier n'est pas servi aux visiteurs.
+
+# Sécurité, sur toutes les pages
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Photos et vidéos : gardées 7 jours dans le navigateur, pour qu'un visiteur
+# qui revient ne retélécharge pas les vidéos. Si un fichier est remplacé
+# sous le même nom, les visiteurs déjà passés le verront au plus tard 7 jours après.
+/Assets/*
+  Cache-Control: public, max-age=604800

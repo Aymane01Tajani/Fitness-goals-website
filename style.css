@@ -2509,6 +2509,61 @@ html.js-anim .galerie-item.settled[data-forme="large"] img {
     color: var(--white);
 }
 
+/* Consentement (loi 09-08) : la vraie case reste dans le DOM, invisible,
+   pour garder la validation native et le clavier */
+.form-consent {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: var(--white-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    cursor: pointer;
+}
+.form-consent input {
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+}
+.form-consent-box {
+    flex: 0 0 20px;
+    height: 20px;
+    margin-top: 0.1rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--gray-light);
+    border-radius: 5px;
+    color: var(--black-deep);
+    font-size: 0.7rem;
+    transition: all var(--transition-fast);
+}
+.form-consent-box i { opacity: 0; transform: scale(0.5); transition: all var(--transition-fast); }
+.form-consent input:checked + .form-consent-box {
+    background: var(--gradient-cyan);
+    border-color: transparent;
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+}
+.form-consent input:checked + .form-consent-box i { opacity: 1; transform: none; }
+.form-consent input:focus-visible + .form-consent-box { outline: 2px solid var(--cyan-neon); outline-offset: 2px; }
+.form-consent a { color: var(--cyan-neon); }
+
+.footer-legal {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(255, 255, 255, 0.25);
+    white-space: nowrap;
+}
+.footer-legal:hover { color: var(--white); }
+@media (max-width: 768px) {
+    .footer-sep { display: none; }
+    .footer-legal { display: block; margin-top: 0.4rem; }
+}
+
 .form-submit {
     display: inline-flex;
     align-items: center;

@@ -102,6 +102,12 @@
     white-space: pre;
 }
 
+/* Un mot ne se coupe jamais entre deux lettres */
+.hero-title .mot {
+    display: inline-block;
+    white-space: nowrap;
+}
+
 .hero-title.revealed .ltr {
     animation: ltrIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     animation-delay: calc(var(--l, 0) * 32ms);

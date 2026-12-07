@@ -6,7 +6,7 @@
     <title>Iron Gym Casablanca | Salle de musculation – Fitness Goals</title>
     <meta name="description" content="Iron Gym by Fitness Goals, salle de musculation à Casablanca : free weights, machines pro, piste, cardio et coaching. Ouvert dès 7h, du lundi au samedi. Dès 250 MAD.">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://aymane01tajani.github.io/Fitness-goals-website/iron-gym.html">
+    <link rel="canonical" href="https://fitnessgoals.ma/iron-gym">
     <meta name="theme-color" content="#050607">
 
     <!-- Aperçu lors du partage (WhatsApp, Facebook, Instagram, X...) -->
@@ -15,8 +15,8 @@
     <meta property="og:locale" content="fr_MA">
     <meta property="og:title" content="Iron Gym Casablanca | Salle de musculation – Fitness Goals">
     <meta property="og:description" content="Iron Gym by Fitness Goals, salle de musculation à Casablanca : free weights, machines pro, piste, cardio et coaching. Ouvert dès 7h, du lundi au samedi. Dès 250 MAD.">
-    <meta property="og:url" content="https://aymane01tajani.github.io/Fitness-goals-website/iron-gym.html">
-    <meta property="og:image" content="https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/og/iron-gym.jpg">
+    <meta property="og:url" content="https://fitnessgoals.ma/iron-gym">
+    <meta property="og:image" content="https://fitnessgoals.ma/Assets/images/og/iron-gym.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -32,12 +32,12 @@
       "@graph": [
         {
           "@type": "ExerciseGym",
-          "@id": "https://aymane01tajani.github.io/Fitness-goals-website/iron-gym.html#salle",
+          "@id": "https://fitnessgoals.ma/iron-gym#salle",
           "name": "Iron Gym by Fitness Goals",
           "description": "Iron Gym, salle de musculation à Casablanca : free weights, machines professionnelles, piste d'athlétisme, cardio et coaching.",
-          "url": "https://aymane01tajani.github.io/Fitness-goals-website/iron-gym.html",
-          "image": "https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/og/iron-gym.jpg",
-          "logo": "https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/iron_gym_logo.jpg",
+          "url": "https://fitnessgoals.ma/iron-gym",
+          "image": "https://fitnessgoals.ma/Assets/images/og/iron-gym.jpg",
+          "logo": "https://fitnessgoals.ma/Assets/images/iron_gym_logo.jpg",
           "telephone": "+212679242230",
           "email": "fitnessgoals.club23@gmail.com",
           "address": {
@@ -85,7 +85,7 @@
           ],
           "currenciesAccepted": "MAD",
           "parentOrganization": {
-            "@id": "https://aymane01tajani.github.io/Fitness-goals-website/#organization"
+            "@id": "https://fitnessgoals.ma/#organization"
           },
           "priceRange": "250 - 2000 MAD",
           "makesOffer": [
@@ -122,21 +122,21 @@
               "@type": "ListItem",
               "position": 1,
               "name": "Accueil",
-              "item": "https://aymane01tajani.github.io/Fitness-goals-website/"
+              "item": "https://fitnessgoals.ma/"
             },
             {
               "@type": "ListItem",
               "position": 2,
               "name": "Iron Gym",
-              "item": "https://aymane01tajani.github.io/Fitness-goals-website/iron-gym.html"
+              "item": "https://fitnessgoals.ma/iron-gym"
             }
           ]
         },
         {
           "@type": "Organization",
-          "@id": "https://aymane01tajani.github.io/Fitness-goals-website/#organization",
+          "@id": "https://fitnessgoals.ma/#organization",
           "name": "Fitness Goals",
-          "url": "https://aymane01tajani.github.io/Fitness-goals-website/"
+          "url": "https://fitnessgoals.ma/"
         }
       ]
     }
@@ -180,7 +180,9 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        /* overflow-x: clip : un décor qui dépasse (halo, lueur) ne doit jamais
+           élargir la page sur mobile, sinon le téléphone dézoome tout. */
+        html { scroll-behavior: smooth; overflow-x: clip; }
         body {
             font-family: var(--font-body);
             background: var(--black-deep);
@@ -639,6 +641,7 @@
             padding: 7rem 0;
             background: var(--black-soft);
             border-top: 1px solid var(--glass-border);
+            overflow-x: clip; /* la lueur autour de la photo ne déborde pas */
         }
         .showcase-content {
             display: grid;
@@ -1180,6 +1183,7 @@
             padding: 7rem 0;
             background: var(--black-soft);
             position: relative;
+            overflow-x: clip; /* le halo de 700px ne déborde pas sur mobile */
             border-top: 1px solid var(--glass-border);
         }
         .pricing::before {
@@ -1474,6 +1478,10 @@
             .whatsapp-float:hover { width: 56px; }
             .whatsapp-float:hover span { opacity: 0; }
         }
+        /* Lien vers les mentions légales (pied de page) */
+        .footer-legal { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.25); white-space: nowrap; }
+        .footer-legal:hover { color: var(--white); }
+        @media (max-width: 768px) { .footer-sep { display: none; } .footer-legal { display: block; margin-top: 0.4rem; } }
     </style>
 </head>
 <body>
@@ -1957,7 +1965,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Iron Gym - Fitness Goals Family. Tous droits réservés.</p>
+                <p>&copy; 2026 Iron Gym - Fitness Goals Family. Tous droits réservés.<span class="footer-sep" aria-hidden="true"> · </span><a href="mentions-legales.html" class="footer-legal">Mentions légales &amp; confidentialité</a></p>
             </div>
         </div>
     </footer>

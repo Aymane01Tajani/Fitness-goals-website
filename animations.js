@@ -77,13 +77,27 @@
                 // de « YOUR BODY » sont conservés, eux).
                 if (!texte.trim()) return;
 
+                // Les lettres d'un même mot sont regroupées dans un
+                // <span class="mot"> insécable : sans ça, le navigateur peut
+                // couper entre deux lettres (« GO / AL » sur mobile).
                 const frag = document.createDocumentFragment();
+                let mot = null;
                 for (const car of texte) {
                     const s = document.createElement('span');
                     s.className = car === ' ' ? 'ltr sp' : 'ltr';
                     s.textContent = car;
                     s.style.setProperty('--l', compteurLettres++);
-                    frag.appendChild(s);
+                    if (car === ' ') {
+                        mot = null;
+                        frag.appendChild(s);
+                    } else {
+                        if (!mot) {
+                            mot = document.createElement('span');
+                            mot.className = 'mot';
+                            frag.appendChild(mot);
+                        }
+                        mot.appendChild(s);
+                    }
                 }
                 noeud.replaceChild(frag, enfant);
 
@@ -269,7 +283,7 @@
     const ETIQUETTES = {
         home: 'Accueil', salles: 'Nos salles', activites: 'Activités',
         coachs: 'Coachs', pourquoi: 'Pourquoi nous', galerie: 'Galerie',
-        tarifs: 'Tarifs', contact: 'Contact'
+        tarifs: 'Tarifs', localisation: 'Localisation', contact: 'Contact'
     };
 
     let points = [];
@@ -306,9 +320,11 @@
         }
 
         if (points.length) {
+            // Même règle que le menu : ligne à 40 % de la hauteur d'écran
+            const ligne = y + window.innerHeight * 0.4;
             let actif = points[0];
             for (const p of points) {
-                if (y >= p.section.offsetTop - 200) actif = p;
+                if (ligne >= p.section.offsetTop) actif = p;
             }
             points.forEach(p => p.bouton.classList.toggle('active', p === actif));
         }

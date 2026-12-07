@@ -6,7 +6,7 @@
     <title>Salle de sport Mejdoub Casablanca | FG Performance</title>
     <meta name="description" content="Fitness Goals Performance Mejdoub, salle de sport à Casablanca : musculation avancée, free weights et cardio premium. Ouvert 7j/7. Abonnements dès 200 MAD.">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-mejdoub.html">
+    <link rel="canonical" href="https://fitnessgoals.ma/fg-performance-mejdoub">
     <meta name="theme-color" content="#020202">
 
     <!-- Aperçu lors du partage (WhatsApp, Facebook, Instagram, X...) -->
@@ -15,8 +15,8 @@
     <meta property="og:locale" content="fr_MA">
     <meta property="og:title" content="Salle de sport Mejdoub Casablanca | FG Performance">
     <meta property="og:description" content="Fitness Goals Performance Mejdoub, salle de sport à Casablanca : musculation avancée, free weights et cardio premium. Ouvert 7j/7. Abonnements dès 200 MAD.">
-    <meta property="og:url" content="https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-mejdoub.html">
-    <meta property="og:image" content="https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/og/fg-performance-mejdoub.jpg">
+    <meta property="og:url" content="https://fitnessgoals.ma/fg-performance-mejdoub">
+    <meta property="og:image" content="https://fitnessgoals.ma/Assets/images/og/fg-performance-mejdoub.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -32,12 +32,12 @@
       "@graph": [
         {
           "@type": "ExerciseGym",
-          "@id": "https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-mejdoub.html#salle",
+          "@id": "https://fitnessgoals.ma/fg-performance-mejdoub#salle",
           "name": "Fitness Goals Performance Mejdoub",
           "description": "Fitness Goals Performance, salle de sport à Mejdoub, Casablanca : musculation avancée, free weights et cardio premium.",
-          "url": "https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-mejdoub.html",
-          "image": "https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/og/fg-performance-mejdoub.jpg",
-          "logo": "https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/fitness_goals_performance_logo.jpg",
+          "url": "https://fitnessgoals.ma/fg-performance-mejdoub",
+          "image": "https://fitnessgoals.ma/Assets/images/og/fg-performance-mejdoub.jpg",
+          "logo": "https://fitnessgoals.ma/Assets/images/fitness_goals_performance_logo.jpg",
           "telephone": "+212679242230",
           "email": "fitnessgoals.club23@gmail.com",
           "address": {
@@ -92,7 +92,7 @@
           ],
           "currenciesAccepted": "MAD",
           "parentOrganization": {
-            "@id": "https://aymane01tajani.github.io/Fitness-goals-website/#organization"
+            "@id": "https://fitnessgoals.ma/#organization"
           },
           "priceRange": "200 - 1700 MAD",
           "makesOffer": [
@@ -132,21 +132,21 @@
               "@type": "ListItem",
               "position": 1,
               "name": "Accueil",
-              "item": "https://aymane01tajani.github.io/Fitness-goals-website/"
+              "item": "https://fitnessgoals.ma/"
             },
             {
               "@type": "ListItem",
               "position": 2,
               "name": "FG Performance Mejdoub",
-              "item": "https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-mejdoub.html"
+              "item": "https://fitnessgoals.ma/fg-performance-mejdoub"
             }
           ]
         },
         {
           "@type": "Organization",
-          "@id": "https://aymane01tajani.github.io/Fitness-goals-website/#organization",
+          "@id": "https://fitnessgoals.ma/#organization",
           "name": "Fitness Goals",
-          "url": "https://aymane01tajani.github.io/Fitness-goals-website/"
+          "url": "https://fitnessgoals.ma/"
         }
       ]
     }
@@ -184,7 +184,9 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        /* overflow-x: clip : un décor qui dépasse (halo, lueur) ne doit jamais
+           élargir la page sur mobile, sinon le téléphone dézoome tout. */
+        html { scroll-behavior: smooth; overflow-x: clip; }
         body {
             font-family: var(--font-body);
             background: var(--black-deep);
@@ -897,6 +899,8 @@
         @media (max-width: 768px) {
             .hero-location { font-size: 1.5rem; justify-content: center; }
             .hero-badge { margin-left: auto; margin-right: auto; }
+            /* « PERFORMANCE » doit tenir sur la largeur d'un téléphone */
+            .hero-title { font-size: clamp(1.9rem, 9.6vw, 2.5rem); }
         }
 
         /* ===== Bouton WhatsApp flottant ===== */
@@ -951,6 +955,10 @@
             .whatsapp-float:hover { width: 56px; }
             .whatsapp-float:hover span { opacity: 0; }
         }
+        /* Lien vers les mentions légales (pied de page) */
+        .footer-legal { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.25); white-space: nowrap; }
+        .footer-legal:hover { color: var(--white); }
+        @media (max-width: 768px) { .footer-sep { display: none; } .footer-legal { display: block; margin-top: 0.4rem; } }
     </style>
 </head>
 <body>
@@ -1274,7 +1282,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Fitness Goals Performance Mejdoub - Fitness Goals Family. Tous droits réservés.</p>
+                <p>&copy; 2026 Fitness Goals Performance Mejdoub - Fitness Goals Family. Tous droits réservés.<span class="footer-sep" aria-hidden="true"> · </span><a href="mentions-legales.html" class="footer-legal">Mentions légales &amp; confidentialité</a></p>
             </div>
         </div>
     </footer>

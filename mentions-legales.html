@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentions légales &amp; confidentialité | Fitness Goals</title>
+    <meta name="description" content="Mentions légales du site Fitness Goals et politique de confidentialité : données collectées, finalités, durée de conservation et droits prévus par la loi&nbsp;09&#8209;08.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://fitnessgoals.ma/mentions-legales">
+    <meta name="theme-color" content="#05060a">
+    <link rel="icon" type="image/png" sizes="48x48" href="Assets/images/icons/fitness-goals-48.png">
+    <link rel="apple-touch-icon" href="Assets/images/icons/fitness-goals-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan: #00E5FF;
+            --cyan-dark: #00B8D4;
+            --black: #030303;
+            --card: #0B0C0E;
+            --border: rgba(255, 255, 255, 0.08);
+            --white: #FFFFFF;
+            --soft: #D6D9DE;
+            --muted: #8A8F98;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
+        body {
+            background:
+                radial-gradient(ellipse at 50% -10%, rgba(0, 229, 255, 0.13) 0%, transparent 55%),
+                var(--black);
+            color: var(--soft);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.08rem;
+            line-height: 1.7;
+        }
+        a { color: var(--cyan); }
+        a:hover { color: var(--white); }
+
+        /* En-tête */
+        .entete {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(3, 3, 3, 0.82);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        .entete-in {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .entete img { height: 46px; border-radius: 10px; display: block; }
+        .retour {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.3rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--cyan), var(--cyan-dark));
+            color: var(--black);
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 0 24px rgba(0, 229, 255, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .retour:hover { color: var(--black); transform: translateY(-2px); box-shadow: 0 0 38px rgba(0, 229, 255, 0.5); }
+
+        /* Titre */
+        .intro {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem 2.5rem;
+        }
+        .etiquette {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-radius: 50px;
+            color: var(--cyan);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+        h1 {
+            margin: 1.2rem 0 0.8rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 900;
+            line-height: 1.15;
+            color: var(--white);
+        }
+        h1 span { color: var(--cyan); text-shadow: 0 0 26px rgba(0, 229, 255, 0.45); }
+        .maj { color: var(--muted); }
+
+        /* Mise en page : sommaire + contenu */
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem 5rem;
+            display: grid;
+            grid-template-columns: 240px minmax(0, 1fr);
+            gap: 3rem;
+            align-items: start;
+        }
+        .sommaire {
+            position: sticky;
+            top: 100px;
+            padding: 1.25rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+        .sommaire p {
+            margin-bottom: 0.6rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            color: var(--muted);
+        }
+        .sommaire ol { list-style: none; counter-reset: s; }
+        .sommaire li { counter-increment: s; }
+        .sommaire a {
+            display: block;
+            padding: 0.35rem 0;
+            color: var(--soft);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .sommaire a::before { content: counter(s, decimal-leading-zero) "  "; color: var(--cyan); font-weight: 700; }
+        .sommaire a:hover { color: var(--cyan); }
+
+        section {
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            scroll-margin-top: 100px;
+        }
+        h2 {
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.03em;
+        }
+        h3 { margin: 1.4rem 0 0.4rem; color: var(--white); font-size: 1.12rem; font-weight: 700; }
+        section p + p, section p + ul, section ul + p { margin-top: 0.8rem; }
+        section ul { padding-left: 1.2rem; }
+        section li { margin: 0.25rem 0; }
+        section li::marker { color: var(--cyan); }
+        strong { color: var(--white); font-weight: 600; }
+
+        .fiche { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0.45rem 1.25rem; }
+        .fiche dt { color: var(--muted); }
+        .fiche dd { color: var(--white); font-weight: 500; overflow-wrap: anywhere; }
+
+        /* Informations que le propriétaire doit encore fournir : bien visibles
+           pour ne pas oublier de les remplir avant la mise en ligne. */
+        .a-completer {
+            padding: 0.05rem 0.45rem;
+            border: 1px dashed #FFB020;
+            border-radius: 6px;
+            background: rgba(255, 176, 32, 0.12);
+            color: #FFC861;
+            font-weight: 600;
+        }
+
+        .tableau { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 1rem; }
+        .tableau th, .tableau td { padding: 0.7rem 0.8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+        .tableau th { color: var(--cyan); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        .tableau td:first-child { color: var(--white); font-weight: 600; white-space: nowrap; }
+
+        .encart {
+            margin-top: 1rem;
+            padding: 1rem 1.2rem;
+            border-left: 3px solid var(--cyan);
+            background: rgba(0, 229, 255, 0.06);
+            border-radius: 0 12px 12px 0;
+        }
+
+        footer {
+            padding: 2rem 1.5rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 900px) {
+            .page { grid-template-columns: 1fr; gap: 1.5rem; }
+            .sommaire { position: static; }
+        }
+        @media (max-width: 600px) {
+            .intro { padding-top: 3rem; }
+            section { padding: 1.4rem 1.2rem; }
+            .fiche { grid-template-columns: 1fr; gap: 0.1rem; }
+            .fiche dd { margin-bottom: 0.6rem; }
+            .tableau thead { display: none; }
+            .tableau tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+            .tableau td { display: block; padding: 0.15rem 0; border: none; white-space: normal; }
+        }
+    </style>
+</head>
+<body>
+    <header class="entete">
+        <div class="entete-in">
+            <a href="index.html" aria-label="Fitness Goals, accueil"><img src="Assets/images/fitness_goals_logo.jpg" alt="Fitness Goals"></a>
+            <a href="index.html" class="retour"><span aria-hidden="true">←</span> Retour au site</a>
+        </div>
+    </header>
+
+    <div class="intro">
+        <span class="etiquette">Informations légales</span>
+        <h1>Mentions légales <span>&amp; confidentialité</span></h1>
+        <p class="maj">Dernière mise à jour : 7 décembre 2026</p>
+    </div>
+
+    <div class="page">
+        <nav class="sommaire" aria-label="Sommaire">
+            <p>SOMMAIRE</p>
+            <ol>
+                <li><a href="#editeur">Éditeur du site</a></li>
+                <li><a href="#hebergement">Hébergement</a></li>
+                <li><a href="#propriete">Propriété intellectuelle</a></li>
+                <li><a href="#donnees">Données personnelles</a></li>
+                <li><a href="#droits">Vos droits</a></li>
+                <li><a href="#cookies">Cookies &amp; services tiers</a></li>
+                <li><a href="#responsabilite">Responsabilité</a></li>
+            </ol>
+        </nav>
+
+        <main>
+            <!-- ⚠️ Les champs en orange (classe « a-completer ») restent à confirmer
+                 avant la mise en ligne : durée de conservation et numéro CNDP. -->
+            <section id="editeur">
+                <h2>1. Éditeur du site</h2>
+                <p>Le présent site présente les salles du groupe <strong>Fitness Goals</strong> à Casablanca : Fitness Goals, Iron Gym, FG Performance Chrifa et FG Performance Mejdoub.</p>
+                <dl class="fiche" style="margin-top:1rem">
+                    <dt>Éditeur</dt>
+                    <dd>Fitness Goals</dd>
+                    <dt>Ville</dt>
+                    <dd>Casablanca, Maroc</dd>
+                    <dt>Téléphone</dt>
+                    <dd><a href="tel:+212679242230">06 79 24 22 30</a></dd>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:fitnessgoals.club23@gmail.com">fitnessgoals.club23@gmail.com</a></dd>
+                </dl>
+            </section>
+
+            <section id="hebergement">
+                <h2>2. Hébergement</h2>
+                <p>Le site est hébergé par <strong>Cloudflare, Inc.</strong>, 101 Townsend Street, San Francisco, CA 94107, États-Unis — <a href="https://www.cloudflare.com" target="_blank" rel="noopener">cloudflare.com</a>.</p>
+            </section>
+
+            <section id="propriete">
+                <h2>3. Propriété intellectuelle</h2>
+                <p>L'ensemble des contenus de ce site (textes, photographies, vidéos, logos, marques Fitness Goals, Iron Gym et FG Performance, mise en page) est la propriété de l'éditeur ou est utilisé avec l'autorisation de leurs auteurs. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation écrite préalable est interdite, conformément à la loi n° 2-00 relative aux droits d'auteur et droits voisins.</p>
+            </section>
+
+            <section id="donnees">
+                <h2>4. Données personnelles</h2>
+                <p>Le traitement des données personnelles collectées sur ce site respecte la <strong>loi n°&nbsp;09&#8209;08</strong> relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel.</p>
+
+                <h3>Responsable du traitement</h3>
+                <p>L'éditeur du site, identifié à la section 1, joignable à l'adresse <a href="mailto:fitnessgoals.club23@gmail.com">fitnessgoals.club23@gmail.com</a>.</p>
+
+                <h3>Données collectées et finalités</h3>
+                <p>Le site ne demande aucune création de compte. Des données ne sont collectées que lorsque vous nous écrivez :</p>
+                <table class="tableau">
+                    <thead>
+                        <tr><th>Moyen</th><th>Données</th><th>Pourquoi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Formulaire de contact</td>
+                            <td>Nom, email, téléphone, salle qui vous intéresse, message</td>
+                            <td>Répondre à votre demande (informations, tarifs, inscription) et vous recontacter à ce sujet</td>
+                        </tr>
+                        <tr>
+                            <td>WhatsApp, téléphone, email</td>
+                            <td>Les informations que vous choisissez de nous transmettre</td>
+                            <td>Échanger avec vous sur votre demande</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>Ces données sont traitées sur la base de votre <strong>consentement</strong>, donné en cochant la case du formulaire ou en nous contactant directement. Elles ne sont <strong>jamais vendues</strong> ni utilisées à des fins publicitaires.</p>
+
+                <h3>Destinataires</h3>
+                <p>Seule l'équipe Fitness Goals chargée de répondre aux demandes y a accès. Pour acheminer les messages, nous faisons appel à :</p>
+                <ul>
+                    <li><strong>FormSubmit</strong> (formsubmit.co), qui transmet le contenu du formulaire par email ;</li>
+                    <li><strong>Google</strong> (Gmail), qui héberge la boîte de réception ;</li>
+                    <li><strong>WhatsApp</strong> (Meta), si vous choisissez de nous écrire par ce biais.</li>
+                </ul>
+
+                <h3>Transfert hors du Maroc</h3>
+                <p>Ces prestataires peuvent stocker les données sur des serveurs situés hors du Maroc, notamment aux États-Unis et dans l'Union européenne. Ce transfert est limité à ce qui est nécessaire pour vous répondre et s'effectue dans le respect des articles 43 et 44 de la loi&nbsp;09&#8209;08.</p>
+
+                <h3>Durée de conservation</h3>
+                <p>Les messages reçus sont conservés <span class="a-completer">12 mois</span> au maximum après notre dernier échange, puis supprimés. Si vous vous inscrivez dans l'une de nos salles, vos données sont ensuite conservées le temps de votre abonnement.</p>
+
+                <h3>Sécurité</h3>
+                <p>Le site est servi en HTTPS : les données du formulaire sont chiffrées pendant leur transmission. L'accès à la boîte de réception est réservé aux personnes habilitées.</p>
+
+                <h3>Déclaration auprès de la CNDP</h3>
+                <p>Ce traitement a fait l'objet d'une déclaration auprès de la Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP) sous le n° <span class="a-completer">À compléter</span>.</p>
+            </section>
+
+            <section id="droits">
+                <h2>5. Vos droits</h2>
+                <p>Conformément à la loi&nbsp;09&#8209;08, vous disposez à tout moment :</p>
+                <ul>
+                    <li>d'un <strong>droit d'accès</strong> à vos données (article 7) ;</li>
+                    <li>d'un <strong>droit de rectification</strong> et d'effacement (article 8) ;</li>
+                    <li>d'un <strong>droit d'opposition</strong>, pour des motifs légitimes, au traitement de vos données, et sans frais à leur utilisation à des fins de prospection (article 9).</li>
+                </ul>
+                <p>Pour les exercer, écrivez-nous à <a href="mailto:fitnessgoals.club23@gmail.com">fitnessgoals.club23@gmail.com</a> ou appelez le <a href="tel:+212679242230">06 79 24 22 30</a>, en précisant votre nom et la demande concernée. Nous vous répondons dans les meilleurs délais.</p>
+                <div class="encart">Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNDP : <a href="https://www.cndp.ma" target="_blank" rel="noopener">www.cndp.ma</a>.</div>
+            </section>
+
+            <section id="cookies">
+                <h2>6. Cookies &amp; services tiers</h2>
+                <p>Ce site <strong>ne dépose aucun cookie</strong> de mesure d'audience ni de publicité, et n'utilise aucun outil de suivi.</p>
+                <p>Pour s'afficher, certaines pages font appel à des services externes, qui reçoivent à cette occasion des informations techniques (adresse IP, type de navigateur) :</p>
+                <ul>
+                    <li><strong>Google Fonts</strong> : polices d'écriture ;</li>
+                    <li><strong>cdnjs (Cloudflare)</strong> : icônes ;</li>
+                    <li><strong>Google Maps</strong> : cartes de localisation des salles. Google peut déposer ses propres cookies lorsque la carte s'affiche ;</li>
+                    <li><strong>Instagram, Facebook, TikTok, WhatsApp</strong> : uniquement si vous cliquez sur l'un de ces liens, qui vous emmènent sur leur plateforme.</li>
+                </ul>
+                <p>Ces services appliquent leur propre politique de confidentialité. Vous pouvez bloquer ou supprimer les cookies depuis les réglages de votre navigateur.</p>
+            </section>
+
+            <section id="responsabilite">
+                <h2>7. Responsabilité</h2>
+                <p>Les informations du site (activités, horaires, tarifs) sont données à titre indicatif et peuvent évoluer. Les conditions applicables sont celles communiquées à l'accueil de chaque salle au moment de l'inscription. Le site contient des liens vers d'autres sites, dont l'éditeur ne contrôle pas le contenu.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        &copy; 2026 Fitness Goals. Tous droits réservés.
+    </footer>
+</body>
+</html>

@@ -6,7 +6,7 @@
     <title>Salle de sport Hay Chrifa Casablanca | FG Performance</title>
     <meta name="description" content="Fitness Goals Performance Hay Chrifa, salle de sport à Casablanca : musculation, free weights, cardio et HIIT. Ouvert 7j/7. Abonnements dès 250 MAD, 1 an 1700 MAD.">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-chrifa.html">
+    <link rel="canonical" href="https://fitnessgoals.ma/fg-performance-chrifa">
     <meta name="theme-color" content="#020202">
 
     <!-- Aperçu lors du partage (WhatsApp, Facebook, Instagram, X...) -->
@@ -15,8 +15,8 @@
     <meta property="og:locale" content="fr_MA">
     <meta property="og:title" content="Salle de sport Hay Chrifa Casablanca | FG Performance">
     <meta property="og:description" content="Fitness Goals Performance Hay Chrifa, salle de sport à Casablanca : musculation, free weights, cardio et HIIT. Ouvert 7j/7. Abonnements dès 250 MAD, 1 an 1700 MAD.">
-    <meta property="og:url" content="https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-chrifa.html">
-    <meta property="og:image" content="https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/og/fg-performance-chrifa.jpg">
+    <meta property="og:url" content="https://fitnessgoals.ma/fg-performance-chrifa">
+    <meta property="og:image" content="https://fitnessgoals.ma/Assets/images/og/fg-performance-chrifa.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -32,12 +32,12 @@
       "@graph": [
         {
           "@type": "ExerciseGym",
-          "@id": "https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-chrifa.html#salle",
+          "@id": "https://fitnessgoals.ma/fg-performance-chrifa#salle",
           "name": "Fitness Goals Performance Chrifa",
           "description": "Fitness Goals Performance, salle de sport à Hay Chrifa, Casablanca : musculation, free weights, cardio et HIIT.",
-          "url": "https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-chrifa.html",
-          "image": "https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/og/fg-performance-chrifa.jpg",
-          "logo": "https://aymane01tajani.github.io/Fitness-goals-website/Assets/images/fitness_goals_performance_logo.jpg",
+          "url": "https://fitnessgoals.ma/fg-performance-chrifa",
+          "image": "https://fitnessgoals.ma/Assets/images/og/fg-performance-chrifa.jpg",
+          "logo": "https://fitnessgoals.ma/Assets/images/fitness_goals_performance_logo.jpg",
           "telephone": "+212679242230",
           "email": "fitnessgoals.club23@gmail.com",
           "address": {
@@ -92,7 +92,7 @@
           ],
           "currenciesAccepted": "MAD",
           "parentOrganization": {
-            "@id": "https://aymane01tajani.github.io/Fitness-goals-website/#organization"
+            "@id": "https://fitnessgoals.ma/#organization"
           },
           "priceRange": "250 - 1700 MAD",
           "makesOffer": [
@@ -132,21 +132,21 @@
               "@type": "ListItem",
               "position": 1,
               "name": "Accueil",
-              "item": "https://aymane01tajani.github.io/Fitness-goals-website/"
+              "item": "https://fitnessgoals.ma/"
             },
             {
               "@type": "ListItem",
               "position": 2,
               "name": "FG Performance Chrifa",
-              "item": "https://aymane01tajani.github.io/Fitness-goals-website/fg-performance-chrifa.html"
+              "item": "https://fitnessgoals.ma/fg-performance-chrifa"
             }
           ]
         },
         {
           "@type": "Organization",
-          "@id": "https://aymane01tajani.github.io/Fitness-goals-website/#organization",
+          "@id": "https://fitnessgoals.ma/#organization",
           "name": "Fitness Goals",
-          "url": "https://aymane01tajani.github.io/Fitness-goals-website/"
+          "url": "https://fitnessgoals.ma/"
         }
       ]
     }
@@ -185,7 +185,9 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        /* overflow-x: clip : un décor qui dépasse (halo, lueur) ne doit jamais
+           élargir la page sur mobile, sinon le téléphone dézoome tout. */
+        html { scroll-behavior: smooth; overflow-x: clip; }
         body {
             font-family: var(--font-body);
             background: var(--black-deep);
@@ -408,7 +410,7 @@
         }
         .hero-title {
             font-family: var(--font-display);
-            font-size: clamp(2.8rem, 5.6vw, 4.6rem);
+            font-size: clamp(2.8rem, 4.4vw, 4.2rem); /* « PERFORMANCE » tient dans sa colonne */
             font-weight: 900;
             line-height: 0.98;
             letter-spacing: 0.01em;
@@ -1331,6 +1333,8 @@
             .media-caption p { font-size: 0.8rem; }
             .hero-proofs { gap: 0.5rem; }
             .proof { font-size: 0.85rem; padding: 0.5rem 0.9rem; }
+            /* « PERFORMANCE » doit tenir sur la largeur d'un téléphone */
+            .hero-title { font-size: clamp(1.9rem, 9.6vw, 2.8rem); }
         }
 
         /* Accessibilité : on coupe le mouvement si l'utilisateur le demande */
@@ -1397,6 +1401,10 @@
             .whatsapp-float:hover { width: 56px; }
             .whatsapp-float:hover span { opacity: 0; }
         }
+        /* Lien vers les mentions légales (pied de page) */
+        .footer-legal { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.25); white-space: nowrap; }
+        .footer-legal:hover { color: var(--white); }
+        @media (max-width: 768px) { .footer-sep { display: none; } .footer-legal { display: block; margin-top: 0.4rem; } }
     </style>
 </head>
 <body>
@@ -1457,7 +1465,7 @@
                     <div class="hero-media-frame">
                         <video autoplay muted loop playsinline poster="Assets/videos/posters/fgp_chrifa.jpg">
                             <source src="Assets/videos/fgp_chrifa.mp4" type="video/mp4">
-                            <img src="Assets/videos/posters/fgp_chrifa.jpg" alt="Salle FG Performance" class="hero-media-fallback">
+                            <img src="Assets/videos/posters/fgp_chrifa.jpg" alt="Salle FG Performance Chrifa" class="hero-media-fallback">
                         </video>
                         <div class="media-corners"></div>
                         <span class="media-tag"><i class="fas fa-circle" style="font-size:0.5rem"></i> EN SALLE</span>
@@ -1721,7 +1729,7 @@
     <footer class="footer">
         <div class="container">
             <img src="Assets/images/fitness_goals_performance_logo.jpg" alt="FG Performance" class="footer-logo">
-            <p>&copy; 2026 Fitness Goals Performance Chrifa - Fitness Goals Family</p>
+            <p>&copy; 2026 Fitness Goals Performance Chrifa - Fitness Goals Family<span class="footer-sep" aria-hidden="true"> · </span><a href="mentions-legales.html" class="footer-legal">Mentions légales &amp; confidentialité</a></p>
         </div>
     </footer>
 
