@@ -478,109 +478,6 @@
         }
         .service-card p { color: var(--white-muted); line-height: 1.7; }
 
-        /* Gallery */
-        .gallery {
-            padding: 6rem 0;
-            background: var(--black-deep);
-        }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            grid-template-rows: repeat(2, 200px);
-            gap: 1rem;
-        }
-        .gallery-item {
-            background: var(--black-card);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            overflow: hidden;
-        }
-        .gallery-item:hover {
-            border-color: var(--green-primary);
-            transform: scale(1.05);
-            box-shadow: var(--shadow-green);
-            z-index: 10;
-        }
-        .gallery-item.wide { grid-column: span 2; }
-        .gallery-item.tall { grid-row: span 2; }
-        .gallery-item i {
-            font-size: 2.5rem;
-            color: var(--green-primary);
-            margin-bottom: 0.75rem;
-            transition: all 0.3s ease;
-        }
-        .gallery-item:hover i { transform: scale(1.2); text-shadow: 0 0 20px var(--green-primary); }
-        .gallery-item span {
-            font-size: 0.9rem;
-            color: var(--white-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        /* Testimonials */
-        .testimonials {
-            padding: 6rem 0;
-            background: linear-gradient(180deg, var(--black-soft) 0%, var(--black-deep) 100%);
-        }
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-        .testimonial-card {
-            padding: 2.5rem;
-            background: var(--black-card);
-            border: 1px solid var(--glass-border);
-            border-radius: 25px;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-        .testimonial-card:hover {
-            border-color: rgba(57, 255, 20, 0.5);
-            transform: translateY(-10px);
-        }
-        .testimonial-quote {
-            position: absolute;
-            top: 1.5rem;
-            left: 1.5rem;
-            font-size: 4rem;
-            color: rgba(57, 255, 20, 0.2);
-            font-family: serif;
-            line-height: 1;
-        }
-        .testimonial-text {
-            color: var(--white-soft);
-            font-size: 1.05rem;
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-            position: relative;
-            z-index: 1;
-        }
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-        .testimonial-avatar {
-            width: 50px;
-            height: 50px;
-            background: var(--gradient-green);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: var(--black-deep);
-        }
-        .testimonial-info h4 { font-size: 1rem; margin-bottom: 0.25rem; }
-        .testimonial-info span { color: var(--green-primary); font-size: 0.85rem; }
-
         /* Pricing */
         .pricing {
             padding: 6rem 0;
@@ -872,10 +769,6 @@
             .hero-cta { justify-content: center; }
             .hero-video::after { background: linear-gradient(180deg, rgba(2, 2, 2, 0.6) 0%, rgba(2, 2, 2, 0.72) 60%, var(--black-deep) 100%); }
             .services-grid { grid-template-columns: 1fr; }
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
-            .gallery-item.wide, .gallery-item.tall { grid-column: auto; grid-row: auto; }
-            .gallery-item { height: 180px; }
-            .testimonials-grid { grid-template-columns: 1fr; }
             .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
             .pricing-card.featured { transform: none; }
             .location-content { grid-template-columns: 1fr; }
@@ -988,87 +881,6 @@
                     </div>
                     <h3>Cardio Premium</h3>
                     <p>Tapis de course, vélos, rameurs et elliptiques connectés avec écrans interactifs pour suivre votre progression.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery -->
-    <section class="gallery">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Notre espace</span>
-                <h2 class="section-title">GALERIE <span>MEJDOUB</span></h2>
-            </div>
-            <div class="gallery-grid">
-                <div class="gallery-item wide">
-                    <i class="fas fa-dumbbell"></i>
-                    <span>Zone Musculation</span>
-                </div>
-                <div class="gallery-item tall">
-                    <i class="fas fa-weight-hanging"></i>
-                    <span>Free Weights</span>
-                </div>
-                <div class="gallery-item">
-                    <i class="fas fa-heartbeat"></i>
-                    <span>Cardio</span>
-                </div>
-                <div class="gallery-item">
-                    <i class="fas fa-shower"></i>
-                    <span>Vestiaires</span>
-                </div>
-                <div class="gallery-item">
-                    <i class="fas fa-fire-alt"></i>
-                    <span>HIIT Zone</span>
-                </div>
-                <div class="gallery-item wide">
-                    <i class="fas fa-users"></i>
-                    <span>Espace Coaching</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Témoignages</span>
-                <h2 class="section-title">ILS NOUS <span>FONT CONFIANCE</span></h2>
-            </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <span class="testimonial-quote">"</span>
-                    <p class="testimonial-text">Meilleure salle de la région ! Les équipements sont top et l'ambiance est motivante. J'ai atteint mes objectifs en 6 mois.</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">YK</div>
-                        <div class="testimonial-info">
-                            <h4>Youssef K.</h4>
-                            <span>Membre depuis 2023</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <span class="testimonial-quote">"</span>
-                    <p class="testimonial-text">Le coaching personnalisé a fait toute la différence. Les coachs sont vraiment professionnels et à l'écoute.</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">SA</div>
-                        <div class="testimonial-info">
-                            <h4>Sara A.</h4>
-                            <span>Membre depuis 2022</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <span class="testimonial-quote">"</span>
-                    <p class="testimonial-text">Zone free weights exceptionnelle ! Tout ce qu'il faut pour progresser sérieusement. Je recommande à 100%.</p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">MB</div>
-                        <div class="testimonial-info">
-                            <h4>Mohamed B.</h4>
-                            <span>Membre depuis 2024</span>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
