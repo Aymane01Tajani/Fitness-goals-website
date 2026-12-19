@@ -2732,7 +2732,8 @@ html.js-anim .galerie-item.settled[data-forme="large"] img {
 }
 .form-consent input:checked + .form-consent-box i { opacity: 1; transform: none; }
 .form-consent input:focus-visible + .form-consent-box { outline: 2px solid var(--cyan-neon); outline-offset: 2px; }
-.form-consent a { color: var(--cyan-neon); }
+.form-consent a { color: var(--cyan-neon); padding: 0.7rem 0; } /* zone de clic plus haute, texte inchangé */
+.contact-text p a { display: inline-block; padding: 0.7rem 0; margin: -0.7rem 0; }
 
 .footer-legal {
     color: inherit;
@@ -3708,6 +3709,13 @@ html.js-anim .galerie-item.settled[data-forme="large"] img {
 /* ============================================
    BOUTON WHATSAPP FLOTTANT
    ============================================ */
+
+/* Place pour le bouton WhatsApp : tout en bas de la page, il ne recouvre
+   plus les liens du pied de page (hauteur du bouton + son écart au bord). */
+body .footer { padding-bottom: calc(1.75rem + 60px + 0.75rem); }
+@media (max-width: 768px) {
+    body .footer { padding-bottom: calc(1rem + 56px + 0.75rem); }
+}
 
 .whatsapp-float {
     position: fixed;

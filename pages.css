@@ -23,6 +23,12 @@ ul { list-style: none; }
 img { max-width: 100%; display: block; }
 
 /* ===== Bouton WhatsApp flottant ===== */
+/* Place pour le bouton WhatsApp : tout en bas de la page, il ne recouvre
+   plus les liens du pied de page (hauteur du bouton + son écart au bord). */
+body .footer { padding-bottom: calc(1.75rem + 60px + 0.75rem); }
+@media (max-width: 768px) {
+    body .footer { padding-bottom: calc(1rem + 56px + 0.75rem); }
+}
 .whatsapp-float {
     position: fixed;
     right: 1.75rem;
