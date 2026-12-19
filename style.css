@@ -2744,6 +2744,20 @@ html.js-anim .galerie-item.settled[data-forme="large"] img {
 .footer-legal:hover { color: var(--white); }
 /* Le padding agrandit la zone de clic sans déplacer le texte (lien en ligne) */
 .footer-legal { padding: 0.55rem 0; }
+/* Tablettes tactiles : mêmes zones de clic qu'au téléphone, sans changer la mise en page */
+@media (pointer: coarse) and (min-width: 769px) {
+    .footer-legal { padding: 0.7rem 0; }
+    .footer-links ul { gap: 0.15rem; }
+    .footer-links a { display: inline-block; padding: 0.55rem 0; }
+    .footer-socials { gap: 0.25rem; }
+    .footer-socials a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+    }
+}
 @media (max-width: 768px) {
     .footer-sep { display: none; }
     .footer-legal { display: block; margin: -0.15rem 0 -0.55rem; }

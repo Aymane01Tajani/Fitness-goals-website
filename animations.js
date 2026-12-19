@@ -214,6 +214,17 @@
                 if (!entree.isIntersecting) return;
                 entree.target.classList.add('shown');
                 observateurReveal.unobserve(entree.target);
+                // Carrousel (mobile) : les cartes cachées à droite n'entrent
+                // jamais dans l'écran avant le glissement. On les affiche avec
+                // la première, sinon elles arrivent en fondu pendant le geste.
+                const grille = entree.target.parentElement;
+                if (grille && grille.scrollWidth > grille.clientWidth + 1) {
+                    Array.from(grille.children).forEach(carte => {
+                        if (!carte.classList.contains('reveal')) return;
+                        carte.classList.add('shown');
+                        observateurReveal.unobserve(carte);
+                    });
+                }
             });
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 

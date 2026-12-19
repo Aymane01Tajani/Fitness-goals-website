@@ -79,4 +79,5 @@ img { max-width: 100%; display: block; }
 .footer-legal:hover { color: var(--white); }
 /* Le padding agrandit la zone de clic sans déplacer le texte (lien en ligne) */
 .footer-legal { padding: 0.55rem 0; }
+@media (pointer: coarse) and (min-width: 769px) { .footer-legal { padding: 0.7rem 0; } }
 @media (max-width: 768px) { .footer-sep { display: none; } .footer-legal { display: block; margin: -0.15rem 0 -0.55rem; } }
