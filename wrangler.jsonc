@@ -3,6 +3,15 @@
 {
   "name": "fitness-goals-website",
   "compatibility_date": "2026-12-01",
+  // Domaines du site. Écrits ici pour qu'un déploiement ne les débranche
+  // jamais. www est redirigé vers fitnessgoals.ma par une règle Cloudflare
+  // (Rules > Redirect from WWW to root).
+  "routes": [
+    { "pattern": "fitnessgoals.ma", "custom_domain": true },
+    { "pattern": "www.fitnessgoals.ma", "custom_domain": true }
+  ],
+  // L'ancienne adresse ...workers.dev reste active
+  "workers_dev": true,
   "assets": {
     // Le site est à la racine du dépôt
     "directory": ".",
