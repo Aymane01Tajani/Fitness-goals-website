@@ -769,7 +769,6 @@
             .hero-cta { justify-content: center; }
             .hero-video::after { background: linear-gradient(180deg, rgba(2, 2, 2, 0.6) 0%, rgba(2, 2, 2, 0.72) 60%, var(--black-deep) 100%); }
             .services-grid { grid-template-columns: 1fr; }
-            .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
             .pricing-card.featured { transform: none; }
             .location-content { grid-template-columns: 1fr; }
             .location-details { grid-template-columns: 1fr; }
@@ -954,6 +953,7 @@
                 </div>
                 <!-- /TARIFS -->
             </div>
+            <div class="carrousel-dots" aria-hidden="true"></div>
         </div>
     </section>
 
@@ -1029,6 +1029,7 @@
         </div>
     </footer>
 
+    <script src="carrousel.js"></script>
     <script>
         // Bouton son de la vidéo (la lecture auto impose le mode muet au départ)
         const salleVideo = document.getElementById('salleVideo');

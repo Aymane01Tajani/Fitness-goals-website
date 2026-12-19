@@ -87,3 +87,63 @@ body .footer { padding-bottom: calc(1.75rem + 60px + 0.75rem); }
 .footer-legal { padding: 0.55rem 0; }
 @media (pointer: coarse) and (min-width: 769px) { .footer-legal { padding: 0.7rem 0; } }
 @media (max-width: 768px) { .footer-sep { display: none; } .footer-legal { display: block; margin: -0.15rem 0 -0.55rem; } }
+
+/* ===== Tarifs en carrousel sur téléphone (Iron Gym, Chrifa, Mejdoub) =====
+   On fait glisser les formules au doigt ; les points sont créés par carrousel.js.
+   Chaque page peut régler --carrousel-bord (marge de son conteneur, 2rem par
+   défaut) et --carrousel-accent (couleur du point actif). */
+.carrousel-dots { display: none; }
+@media (max-width: 768px) {
+    body .pricing-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 84%;
+        align-items: stretch;
+        gap: 0.9rem;
+        max-width: none;
+        /* Marges verticales : place pour le halo de la carte mise en avant,
+           que le bord du carrousel couperait net */
+        margin: -1rem calc(-1 * var(--carrousel-bord, 2rem)) -1.25rem;
+        padding: 2.25rem var(--carrousel-bord, 2rem) 2.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--carrousel-bord, 2rem);
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+    body .pricing-grid::-webkit-scrollbar { display: none; }
+    body .pricing-card {
+        display: flex;
+        flex-direction: column;
+        scroll-snap-align: start;
+    }
+    /* Pas d'agrandissement ni de saut au toucher : la carte sortirait du carrousel */
+    body .pricing-card,
+    body .pricing-card:hover,
+    body .pricing-card.featured,
+    body .pricing-card.featured:hover { transform: none; }
+    /* Bouton toujours en bas, même si une formule a moins de lignes */
+    body .pricing-features { flex: 1; }
+    /* Les cartes cachées à droite n'entrent dans l'écran qu'au glissement :
+       pas d'animation d'apparition, sinon elles arrivent à moitié transparentes */
+    body .pricing-grid > .reveal { opacity: 1; transform: none; transition: none; }
+
+    .carrousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+    }
+    .carrousel-dots span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.25);
+        transition: width 0.3s ease, background 0.3s ease, border-radius 0.3s ease;
+    }
+    .carrousel-dots span.active {
+        width: 22px;
+        border-radius: 4px;
+        background: var(--carrousel-accent, #39FF14);
+    }
+}

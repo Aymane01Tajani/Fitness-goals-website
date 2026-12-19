@@ -1394,12 +1394,13 @@
             .schedule-content { grid-template-columns: 1fr; }
             .location-content { grid-template-columns: 1fr; }
             .location-map { min-height: 340px; }
-            .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
             .pricing-card.featured { transform: none; }
             .pricing-card.featured:hover { transform: translateY(-10px); }
         }
         @media (max-width: 768px) {
             .container { padding: 0 1.25rem; }
+            .pricing-grid { --carrousel-bord: 1.25rem; }
+            .carrousel-dots { --carrousel-accent: var(--iron); }
             .nav-logo span { display: none; }
             .stats-grid { grid-template-columns: 1fr; }
             .features-grid { grid-template-columns: 1fr; }
@@ -1862,6 +1863,7 @@
                 </div>
                 <!-- /TARIFS -->
             </div>
+            <div class="carrousel-dots" aria-hidden="true"></div>
         </div>
     </section>
 
@@ -1900,6 +1902,7 @@
         </div>
     </footer>
 
+    <script src="carrousel.js"></script>
     <script>
         // Bouton son de la vidéo de salle (la lecture auto impose le mode muet au départ)
         const gymVideo = document.getElementById('gymVideo');
