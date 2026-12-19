@@ -131,6 +131,36 @@ function createParticles() {
 
 createParticles();
 
+// ===== ANNÉES D'EXPÉRIENCE (section Pourquoi nous) =====
+// Années complètes depuis l'ouverture (data-depuis="AAAA-MM") : 9+ en 2026,
+// 10+ à partir de septembre 2027, etc. Le chiffre défile quand le cercle
+// arrive à l'écran. « 9+ » reste écrit dans la page si le script ne tourne pas.
+const experience = document.querySelector('.visual-number[data-depuis]');
+if (experience) {
+    const [anneeOuverture, moisOuverture] = experience.dataset.depuis.split('-').map(Number);
+    const aujourdHui = new Date();
+    const ans = aujourdHui.getFullYear() - anneeOuverture
+        - (aujourdHui.getMonth() + 1 < moisOuverture ? 1 : 0);
+
+    if (ans > 0) {
+        experience.textContent = ans + '+';
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const suiviExperience = new IntersectionObserver((entrees) => {
+                if (!entrees[0].isIntersecting) return;
+                suiviExperience.disconnect();
+                const debut = performance.now();
+                const defiler = (t) => {
+                    const p = Math.min((t - debut) / 1400, 1);
+                    experience.textContent = Math.round(ans * (1 - Math.pow(1 - p, 3))) + '+';
+                    if (p < 1) requestAnimationFrame(defiler);
+                };
+                requestAnimationFrame(defiler);
+            }, { threshold: 0.5 });
+            suiviExperience.observe(experience);
+        }
+    }
+}
+
 // ===== COUNTER ANIMATION =====
 const statNumbers = document.querySelectorAll('.stat-number');
 
